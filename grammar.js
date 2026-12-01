@@ -13,7 +13,7 @@ module.exports = grammar({
   ],
 
   conflicts: ($) => [
-    [$.define_statement, $.expression],
+    //    [$.define_statement, $.expression],
     [$._poweron_functions, $.unique_functions],
     [$.data_type, $.datefn],
     [$.data_type, $.floatfn],
@@ -21,6 +21,7 @@ module.exports = grammar({
     [$.data_type, $.numberfn],
     [$.data_type, $.ratefn],
     [$.identifier, $.array_identifier],
+    [$.source_file, $.define_statement],
     [
       $.any_with_expression,
       $.any_expression,
@@ -50,14 +51,14 @@ module.exports = grammar({
   rules: {
     source_file: ($) =>
       choice(
-        repeat($.define_statement),
+        repeat1($.define_statement),
         seq(
           repeat($.special_keywords),
           optional($.target_division),
           optional(repeat($._optional_divisions)),
           optional(choice($.print_division, $.letter_division)),
           optional($.total_division),
-          repeat($.statement),
+          repeat(choice($.procedure_definition, $.include_statement)),
         ),
       ),
 

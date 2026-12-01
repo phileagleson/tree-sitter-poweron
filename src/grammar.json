@@ -5,7 +5,7 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "REPEAT",
+          "type": "REPEAT1",
           "content": {
             "type": "SYMBOL",
             "name": "define_statement"
@@ -84,8 +84,17 @@
             {
               "type": "REPEAT",
               "content": {
-                "type": "SYMBOL",
-                "name": "statement"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "procedure_definition"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "include_statement"
+                  }
+                ]
               }
             }
           ]
@@ -7123,10 +7132,6 @@
   ],
   "conflicts": [
     [
-      "define_statement",
-      "expression"
-    ],
-    [
       "_poweron_functions",
       "unique_functions"
     ],
@@ -7153,6 +7158,10 @@
     [
       "identifier",
       "array_identifier"
+    ],
+    [
+      "source_file",
+      "define_statement"
     ],
     [
       "any_with_expression",
