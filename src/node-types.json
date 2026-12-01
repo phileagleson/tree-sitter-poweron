@@ -1578,9 +1578,13 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "not_keyword",
+          "named": true
+        },
         {
           "type": "poweron_function",
           "named": true
@@ -1605,6 +1609,10 @@
           "named": true
         },
         {
+          "type": "not_keyword",
+          "named": true
+        },
+        {
           "type": "poweron_function",
           "named": true
         },
@@ -1618,17 +1626,24 @@
   {
     "type": "not_expression",
     "named": true,
-    "fields": {},
+    "fields": {
+      "operand": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
     "children": {
       "multiple": false,
       "required": true,
       "types": [
         {
-          "type": "poweron_function",
-          "named": true
-        },
-        {
-          "type": "record_type",
+          "type": "not_keyword",
           "named": true
         }
       ]
@@ -1644,6 +1659,10 @@
       "types": [
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "not_keyword",
           "named": true
         },
         {
@@ -3432,6 +3451,10 @@
   },
   {
     "type": "money",
+    "named": true
+  },
+  {
+    "type": "not_keyword",
     "named": true
   },
   {

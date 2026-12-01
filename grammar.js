@@ -20,6 +20,12 @@ module.exports = grammar({
     [$.data_type, $.moneyfn],
     [$.data_type, $.numberfn],
     [$.data_type, $.ratefn],
+    [
+      $.any_with_expression,
+      $.any_expression,
+      $.not_any_with_expression,
+      $.not_any_expression,
+    ],
   ],
 
   precedences: ($) => [
@@ -32,6 +38,7 @@ module.exports = grammar({
       "binary_plus",
       "binary_relation",
       "binary_equality",
+      "logical_not",
       "logical_and",
       "logical_or",
     ],
@@ -53,8 +60,7 @@ module.exports = grammar({
         ),
       ),
 
-    word: ($) =>
-      choice($.keyword, $._print_keywords, $.end_block, $.start_block),
+    word: ($) => $._identifier,
 
     at_keywords: ($) => seq("@", $._identifier),
 
@@ -281,7 +287,6 @@ module.exports = grammar({
           caseInsensitive("right"),
           caseInsensitive("left"),
           caseInsensitive("wrap"),
-          caseInsensitive("not"),
           caseInsensitive("none"),
           caseInsensitive("number"),
           caseInsensitive("numberread"),
@@ -452,6 +457,8 @@ module.exports = grammar({
 
     formlength: ($) =>
       seq(caseInsensitive("formlength"), optional(seq(/[=]/, $.expression))),
+
+    not_keyword: ($) => caseInsensitive("not"),
 
     record_type: ($) =>
       token(
@@ -655,7 +662,7 @@ module.exports = grammar({
         /[^\x00-\x1F\s\p{Zs}0-9:;`"'@=#.),|^&<=>+\-*/\\%?!~()\[\]{}\uFEFF\u2060\u200B]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}/;
       const alphanumeric =
         /[^\x00-\x1F\s\p{Zs}:;`"'@=#.,|^&<=>+\-*/\\%?!~()\[\]{}\uFEFF\u2060\u200B]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}/;
-      return prec(-1, token(seq(alpha, repeat(alphanumeric))));
+      return token(seq(alpha, repeat(alphanumeric)));
     },
 
     identifier: ($) => choice($._identifier, $.array_identifier),
@@ -1492,18 +1499,11 @@ module.exports = grammar({
     else: ($) => caseInsensitive("else"),
 
     _if_statement_no_block: ($) =>
-      seq(
-        caseInsensitive("if"),
-        optional(caseInsensitive("not")),
-        $.statement,
-        $.then,
-        $.statement,
-      ),
+      seq(caseInsensitive("if"), $.statement, $.then, $.statement),
 
     _if_statement_block: ($) =>
       seq(
         caseInsensitive("if"),
-        optional(caseInsensitive("not")),
         $.statement,
         $.then,
         $.start_block,
@@ -1577,7 +1577,7 @@ module.exports = grammar({
       prec.left(
         30,
         seq(
-          caseInsensitive("not"),
+          $.not_keyword,
           choice($.poweron_function, $.record_type),
           $.with_keyword,
           $.expression,
@@ -1585,16 +1585,16 @@ module.exports = grammar({
       ),
 
     not_expression: ($) =>
-      prec.left(
-        20,
-        seq(caseInsensitive("not"), choice($.poweron_function, $.record_type)),
+      prec.right(
+        "logical_not",
+        seq($.not_keyword, field("operand", $.expression)),
       ),
 
     not_any_with_expression: ($) =>
       prec.left(
         50,
         seq(
-          caseInsensitive("not"),
+          $.not_keyword,
           caseInsensitive("any"),
           choice($.poweron_function, $.record_type),
           $.with_keyword,
@@ -1606,7 +1606,7 @@ module.exports = grammar({
       prec.left(
         40,
         seq(
-          caseInsensitive("not"),
+          $.not_keyword,
           caseInsensitive("any"),
           choice($.poweron_function, $.record_type),
         ),

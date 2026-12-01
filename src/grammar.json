@@ -93,25 +93,8 @@
       ]
     },
     "word": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "keyword"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_print_keywords"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "end_block"
-        },
-        {
-          "type": "SYMBOL",
-          "name": "start_block"
-        }
-      ]
+      "type": "SYMBOL",
+      "name": "_identifier"
     },
     "at_keywords": {
       "type": "SEQ",
@@ -1017,10 +1000,6 @@
           },
           {
             "type": "PATTERN",
-            "value": "[nN][oO][tT]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[nN][oO][nN][eE]"
           },
           {
@@ -1791,6 +1770,10 @@
           ]
         }
       ]
+    },
+    "not_keyword": {
+      "type": "PATTERN",
+      "value": "[nN][oO][tT]"
     },
     "record_type": {
       "type": "TOKEN",
@@ -2565,26 +2548,22 @@
       ]
     },
     "_identifier": {
-      "type": "PREC",
-      "value": -1,
+      "type": "TOKEN",
       "content": {
-        "type": "TOKEN",
-        "content": {
-          "type": "SEQ",
-          "members": [
-            {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[^\\x00-\\x1F\\s\\p{Zs}0-9:;`\"'@=#.),|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
+          },
+          {
+            "type": "REPEAT",
+            "content": {
               "type": "PATTERN",
-              "value": "[^\\x00-\\x1F\\s\\p{Zs}0-9:;`\"'@=#.),|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "PATTERN",
-                "value": "[^\\x00-\\x1F\\s\\p{Zs}:;`\"'@=#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
-              }
+              "value": "[^\\x00-\\x1F\\s\\p{Zs}:;`\"'@=#.,|^&<=>+\\-*/\\\\%?!~()\\[\\]{}\\uFEFF\\u2060\\u200B]|\\\\u[0-9a-fA-F]{4}|\\\\u\\{[0-9a-fA-F]+\\}"
             }
-          ]
-        }
+          }
+        ]
       }
     },
     "identifier": {
@@ -6672,18 +6651,6 @@
           "value": "[iI][fF]"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "[nN][oO][tT]"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "SYMBOL",
           "name": "statement"
         },
@@ -6703,18 +6670,6 @@
         {
           "type": "PATTERN",
           "value": "[iI][fF]"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "PATTERN",
-              "value": "[nN][oO][tT]"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
         },
         {
           "type": "SYMBOL",
@@ -6982,8 +6937,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[nN][oO][tT]"
+            "type": "SYMBOL",
+            "name": "not_keyword"
           },
           {
             "type": "CHOICE",
@@ -7010,27 +6965,22 @@
       }
     },
     "not_expression": {
-      "type": "PREC_LEFT",
-      "value": 20,
+      "type": "PREC_RIGHT",
+      "value": "logical_not",
       "content": {
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[nN][oO][tT]"
+            "type": "SYMBOL",
+            "name": "not_keyword"
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "poweron_function"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "record_type"
-              }
-            ]
+            "type": "FIELD",
+            "name": "operand",
+            "content": {
+              "type": "SYMBOL",
+              "name": "expression"
+            }
           }
         ]
       }
@@ -7042,8 +6992,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[nN][oO][tT]"
+            "type": "SYMBOL",
+            "name": "not_keyword"
           },
           {
             "type": "PATTERN",
@@ -7080,8 +7030,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[nN][oO][tT]"
+            "type": "SYMBOL",
+            "name": "not_keyword"
           },
           {
             "type": "PATTERN",
@@ -7183,6 +7133,12 @@
     [
       "data_type",
       "ratefn"
+    ],
+    [
+      "any_with_expression",
+      "any_expression",
+      "not_any_with_expression",
+      "not_any_expression"
     ]
   ],
   "precedences": [
@@ -7218,6 +7174,10 @@
       {
         "type": "STRING",
         "value": "binary_equality"
+      },
+      {
+        "type": "STRING",
+        "value": "logical_not"
       },
       {
         "type": "STRING",
