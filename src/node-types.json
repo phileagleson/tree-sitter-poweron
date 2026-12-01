@@ -138,6 +138,10 @@
         "named": true
       },
       {
+        "type": "validatefieldset",
+        "named": true
+      },
+      {
         "type": "while_statement",
         "named": true
       }
@@ -2345,10 +2349,6 @@
         },
         {
           "type": "uppercase",
-          "named": true
-        },
-        {
-          "type": "validatefieldset",
           "named": true
         },
         {

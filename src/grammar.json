@@ -4100,10 +4100,6 @@
           },
           {
             "type": "SYMBOL",
-            "name": "validatefieldset"
-          },
-          {
-            "type": "SYMBOL",
             "name": "value"
           },
           {
@@ -4777,43 +4773,6 @@
       "type": "PATTERN",
       "value": "[uU][pP][pP][eE][rR][cC][aA][sS][eE]"
     },
-    "validatefieldset": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "PATTERN",
-          "value": "[vV][aA][lL][iI][dD][aA][tT][eE][fF][iI][eE][lL][dD][sS][eE][tT]"
-        },
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "SYMBOL",
-          "name": "expression"
-        },
-        {
-          "type": "STRING",
-          "value": ","
-        },
-        {
-          "type": "SYMBOL",
-          "name": "expression"
-        },
-        {
-          "type": "STRING",
-          "value": ","
-        },
-        {
-          "type": "SYMBOL",
-          "name": "expression"
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        }
-      ]
-    },
     "value": {
       "type": "PATTERN",
       "value": "[vV][aA][lL][uU][eE]"
@@ -5036,6 +4995,43 @@
           }
         ]
       }
+    },
+    "validatefieldset": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "PATTERN",
+          "value": "[vV][aA][lL][iI][dD][aA][tT][eE][fF][iI][eE][lL][dD][sS][eE][tT]"
+        },
+        {
+          "type": "STRING",
+          "value": "("
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "STRING",
+          "value": ","
+        },
+        {
+          "type": "SYMBOL",
+          "name": "expression"
+        },
+        {
+          "type": "STRING",
+          "value": ")"
+        }
+      ]
     },
     "tranperform": {
       "type": "SEQ",
@@ -6912,6 +6908,10 @@
         {
           "type": "SYMBOL",
           "name": "while_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "validatefieldset"
         }
       ]
     },

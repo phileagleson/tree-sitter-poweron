@@ -952,7 +952,6 @@ module.exports = grammar({
           $.systemdate,
           $.sysusername,
           $.uppercase,
-          $.validatefieldset,
           $.value,
           $.winddeconnect,
           $.winddeexecute,
@@ -1112,7 +1111,6 @@ module.exports = grammar({
     systemdate: ($) => caseInsensitive("systemdate"),
     sysusername: ($) => caseInsensitive("sysusername"),
     uppercase: ($) => caseInsensitive("uppercase"),
-    validatefieldset: ($) => caseInsensitive("validatefieldset"),
     value: ($) => caseInsensitive("value"),
     winddeconnect: ($) => caseInsensitive("winddeconnect"),
     winddeexecute: ($) => caseInsensitive("winddeexecute"),
@@ -1555,6 +1553,7 @@ module.exports = grammar({
         $.procedure_call,
         $.procedure_definition,
         $.while_statement,
+        $.validatefieldset,
       ),
 
     any_with_expression: ($) =>
