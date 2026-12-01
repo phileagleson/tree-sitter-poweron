@@ -20,6 +20,7 @@ module.exports = grammar({
     [$.data_type, $.moneyfn],
     [$.data_type, $.numberfn],
     [$.data_type, $.ratefn],
+    [$.identifier, $.array_identifier],
     [
       $.any_with_expression,
       $.any_expression,
@@ -668,7 +669,7 @@ module.exports = grammar({
     identifier: ($) => choice($._identifier, $.array_identifier),
 
     array_identifier: ($) =>
-      prec(
+      prec.dynamic(
         10,
         seq(
           field("name", alias($._identifier, $.identifier)),
@@ -1306,8 +1307,8 @@ module.exports = grammar({
           caseInsensitive("fmperform"),
           $.fmtype,
           optional(caseInsensitive("targetfile")),
-          prec(-1, $.recordPath),
-          prec(1, $.fmperformoptions),
+          $.recordPath,
+          $.fmperformoptions,
           $.start_block,
           repeat(
             choice(
@@ -1325,28 +1326,33 @@ module.exports = grammar({
       ),
 
     fmperformoptions: ($) =>
-      prec.right(seq("(", optional($.expression_list), optional(")"))),
+      seq(
+        "(",
+        $.expression,
+        ",",
+        $.expression,
+        ",",
+        optional(seq($.expression, ",")),
+        optional(seq($.expression, ",")),
+        $.expression,
+        ")",
+      ),
 
     expression_list: ($) => seq($.expression, repeat(seq(",", $.expression))),
 
     loc: ($) => caseInsensitive("loc"),
 
     recordPath: ($) =>
-      prec.left(
-        10,
-        repeat1(
-          seq(
-            seq(
-              choice($.record_type, $.loc),
-              optional(
-                choice(
-                  alias($._identifier, $.identifier),
-                  $.string_literal,
-                  $.number,
-                  $.keyword,
-                  $.poweron_function,
-                ),
-              ),
+      repeat1(
+        seq(
+          choice($.record_type, $.loc),
+          optional(
+            choice(
+              $.identifier,
+              $.string_literal,
+              $.number,
+              $.keyword,
+              $.poweron_function,
             ),
           ),
         ),
