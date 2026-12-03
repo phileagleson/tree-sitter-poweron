@@ -1,0 +1,103 @@
+==================
+TEST9.PRO
+==================
+
+PROCEDURE TESTCONDITIONS
+ X=Y
+ X=Y+1
+
+ IF X=Y THEN
+  X=1
+
+ IF X=Y+1 THEN
+  X=2
+
+ IF X<>Y THEN
+  X=3
+
+ IF X=1 AND Y=2 THEN
+  X=4
+
+ IF NOT(X=Y) THEN
+  X=5
+
+ WHILE X=Y
+  DO
+   X=X+1
+  END
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (identifier))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (if_statement
+      (binary_expression
+        (identifier)
+        (identifier))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (if_statement
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (number)))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (if_statement
+      (binary_expression
+        (identifier)
+        (identifier))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (if_statement
+      (binary_expression
+        (binary_expression
+          (identifier)
+          (number))
+        (binary_expression
+          (identifier)
+          (number)))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (if_statement
+      (not_expression
+        (not_keyword)
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (identifier))))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (while_statement
+      (binary_expression
+        (identifier)
+        (identifier))
+      (start_block)
+      (assignment_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (number)))
+      (end_block))
+    (end_block)))

@@ -36,6 +36,7 @@ module.exports = grammar({
       "special",
       "member",
       "keyword",
+      "unary_arithmetic",
       "binary_times",
       "binary_plus",
       "binary_relation",
@@ -43,6 +44,7 @@ module.exports = grammar({
       "logical_not",
       "logical_and",
       "logical_or",
+      "assign",
     ],
     ["define", $.define_statement],
     ["assign", $.primary_expression],
@@ -692,7 +694,7 @@ module.exports = grammar({
       const hex_literal = seq(choice("0x", "0X"), /[\da-fA-F](_?[\da-fA-F])*/);
 
       const decimal_digits = /\d(_?\d)*/;
-      const signed_integer = seq(optional(choice("-", "+")), decimal_digits);
+      const signed_integer = seq(optional(choice("-")), decimal_digits);
       const exponent_part = seq(choice("e", "E"), signed_integer);
 
       const binary_literal = seq(choice("0b", "0B"), /[0-1](_?[0-1])*/);
@@ -713,16 +715,19 @@ module.exports = grammar({
         ),
       );
 
-      const decimal_literal = choice(
-        seq(
-          decimal_integer_literal,
-          ".",
-          optional(decimal_digits),
-          optional(exponent_part),
+      const decimal_literal = seq(
+        optional("-"),
+        choice(
+          seq(
+            decimal_integer_literal,
+            ".",
+            optional(decimal_digits),
+            optional(exponent_part),
+          ),
+          seq(".", decimal_digits, optional(exponent_part)),
+          seq(decimal_integer_literal, exponent_part),
+          decimal_digits,
         ),
-        seq(".", decimal_digits, optional(exponent_part)),
-        seq(decimal_integer_literal, exponent_part),
-        decimal_digits,
       );
 
       return token(
@@ -1406,7 +1411,7 @@ module.exports = grammar({
         10,
         choice(
           $.primary_expression,
-          $.assignment_expression,
+          $.unary_expression,
           $.binary_expression,
           $.include_statement,
           $.database_field,
@@ -1435,8 +1440,8 @@ module.exports = grammar({
             ["and", "logical_and"],
             ["OR", "logical_or"],
             ["or", "logical_or"],
-            ["+", "binary_plus"],
-            ["-", "binary_plus"],
+            [token(prec(1, "+")), "binary_plus"],
+            [token(prec(1, "-")), "binary_plus"],
             ["*", "binary_times"],
             ["/", "binary_times"],
             ["=", "binary_equality"],
@@ -1456,6 +1461,12 @@ module.exports = grammar({
             ),
           ),
         ),
+      ),
+
+    unary_expression: ($) =>
+      prec.right(
+        "unary_arithmetic",
+        seq(field("operator", "-"), field("operand", $.expression)),
       ),
 
     primary_expression: ($) =>
@@ -1513,12 +1524,12 @@ module.exports = grammar({
     else: ($) => caseInsensitive("else"),
 
     _if_statement_no_block: ($) =>
-      seq(caseInsensitive("if"), $.statement, $.then, $.statement),
+      seq(caseInsensitive("if"), $.expression, $.then, $.statement),
 
     _if_statement_block: ($) =>
       seq(
         caseInsensitive("if"),
-        $.statement,
+        $.expression,
         $.then,
         $.start_block,
         repeat($.statement),
@@ -1560,6 +1571,7 @@ module.exports = grammar({
 
     statement: ($) =>
       choice(
+        $.assignment_expression,
         $.expression,
         $.setexp,
         $.for_statement,

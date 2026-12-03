@@ -2,6 +2,7 @@ node_modules/
 build/
 pols.log
 target/
+poweron/
 .ccls-cache
 .editorconfig
 

@@ -1,0 +1,141 @@
+==================
+TEST10.PRO
+==================
+
+PROCEDURE TESTREGRESSION
+ IF X=1 THEN
+  DO
+   X=2
+  END
+ ELSE IF X=3 THEN
+  DO
+   X=4
+  END
+ ELSE
+  X=5
+
+ FOR X=1 TO 10
+  DO
+   Y=Y+X
+  END
+
+ FOR EACH SHARE WITH SHARE:CLOSEDATE='-/-/-'
+  DO
+   X=X+1
+  END
+
+ IF ANY SHARE WITH (SHARE:BALANCE=0) THEN
+  X=1
+
+ IF NOT ANY SHARE WITH (SHARE:BALANCE=0) THEN
+  X=2
+
+ X=Y(1)
+ Y(X)=X+1
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (if_statement
+      (binary_expression
+        (identifier)
+        (number))
+      (then)
+      (start_block)
+      (assignment_expression
+        (identifier)
+        (number))
+      (end_block)
+      (else)
+      (if_statement
+        (binary_expression
+          (identifier)
+          (number))
+        (then)
+        (start_block)
+        (assignment_expression
+          (identifier)
+          (number))
+        (end_block)
+        (else)
+        (assignment_expression
+          (identifier)
+          (number))))
+    (for_statement
+      (for_loop
+        (identifier)
+        (number)
+        (to)
+        (number)
+        (start_block)
+        (assignment_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (identifier)))
+        (end_block)))
+    (for_statement
+      (foreachdoend
+        (record_type)
+        (with_keyword)
+        (binary_expression
+          (database_field
+            (record_type)
+            (field_name))
+          (date))
+        (start_block)
+        (assignment_expression
+          (identifier)
+          (binary_expression
+            (identifier)
+            (number)))
+        (end_block)))
+    (if_statement
+      (any_with_expression
+        (record_type)
+        (with_keyword)
+        (parenthesized_expression
+          (binary_expression
+            (database_field
+              (record_type)
+              (field_name))
+            (number))))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (if_statement
+      (not_any_with_expression
+        (not_keyword)
+        (record_type)
+        (with_keyword)
+        (parenthesized_expression
+          (binary_expression
+            (database_field
+              (record_type)
+              (field_name))
+            (number))))
+      (then)
+      (assignment_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex
+            (number)))))
+    (assignment_expression
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex
+            (identifier))))
+      (binary_expression
+        (identifier)
+        (number)))
+    (end_block)))

@@ -1,0 +1,51 @@
+==================
+TEST8.DEF
+==================
+
+FALSE=0
+TRUE=1
+NEGATIVEONE=-1
+NEGATIVEMONEY=-$1.00
+NEGATIVEDECIMAL=-1.25
+EOF="EOF"
+X=NUMBER
+Y=NUMBER ARRAY(999)
+TEMPCHAR=CHARACTER(20)
+BALANCE=MONEY
+
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (number))
+  (variable_declaration
+    (identifier)
+    (number))
+  (variable_declaration
+    (identifier)
+    (number))
+  (variable_declaration
+    (identifier)
+    (money))
+  (variable_declaration
+    (identifier)
+    (number))
+  (variable_declaration
+    (identifier)
+    (string_literal))
+  (variable_declaration
+    (identifier)
+    (data_type))
+  (variable_declaration
+    (identifier)
+    (data_type)
+    (array_type
+      (number)))
+  (variable_declaration
+    (identifier)
+    (data_type
+      (number)))
+  (variable_declaration
+    (identifier)
+    (data_type)))

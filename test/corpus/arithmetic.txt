@@ -1,0 +1,121 @@
+==================
+TEST6.PRO
+==================
+
+PROCEDURE TESTARITHMETIC
+ X=X+1
+ X=X-1
+ X=X + 1
+ X=X - 1
+ X=X*2
+ X=X/2
+ X=-1
+ X=-X
+ X=0-1
+ X=X+Y*2
+ X=(X+1)*2
+ X=X+$1.00
+ X=X-$1.00
+  X=-1.25
+ X=X-1.25
+ X=X+1.25
+ X=X*-1.25
+ X=X/-1.25
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (unary_expression
+        (identifier)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (number)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (binary_expression
+          (identifier)
+          (number))))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (parenthesized_expression
+          (binary_expression
+            (identifier)
+            (number)))
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (money)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (money)))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (assignment_expression
+      (identifier)
+      (binary_expression
+        (identifier)
+        (number)))
+    (end_block)))
