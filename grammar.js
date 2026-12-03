@@ -68,6 +68,14 @@ module.exports = grammar({
 
     tran_code: ($) => choice("A", "C", "D", "N", "P", "W", "GL", "KS", "XF"),
 
+    target_keyword: ($) => caseInsensitive("target"),
+    define_keyword: ($) => caseInsensitive("define"),
+    setup_keyword: ($) => caseInsensitive("setup"),
+    select_keyword: ($) => caseInsensitive("select"),
+    sort_keyword: ($) => caseInsensitive("sort"),
+    letter_keyword: ($) => caseInsensitive("letter title"),
+    print_keyword: ($) => caseInsensitive("print title"),
+    total_keyword: ($) => caseInsensitive("total"),
     source_code: ($) =>
       choice(
         "A",
@@ -368,7 +376,7 @@ module.exports = grammar({
     target_division: ($) =>
       prec.left(
         seq(
-          caseInsensitive("target"),
+          $.target_keyword,
           "=",
           $.record_type,
           optional($.record_type),
@@ -377,7 +385,7 @@ module.exports = grammar({
       ),
 
     define_division: ($) =>
-      seq(caseInsensitive("define"), repeat($.define_statement), $.end_block),
+      seq($.define_keyword, repeat($.define_statement), $.end_block),
 
     start_block: ($) => caseInsensitive("do"),
     end_block: ($) => caseInsensitive("end"),
@@ -386,17 +394,16 @@ module.exports = grammar({
       prec.left("define", choice($.include_statement, $.variable_declaration)),
 
     setup_division: ($) =>
-      seq(caseInsensitive("setup"), repeat($.statement), $.end_block),
+      seq($.setup_keyword, repeat($.statement), $.end_block),
 
     select_division: ($) =>
-      seq(caseInsensitive("select"), repeat($.statement), $.end_block),
+      seq($.select_keyword, repeat($.statement), $.end_block),
 
-    sort_division: ($) =>
-      seq(caseInsensitive("sort"), repeat($.statement), $.end_block),
+    sort_division: ($) => seq($.sort_keyword, repeat($.statement), $.end_block),
 
     letter_division: ($) =>
       seq(
-        caseInsensitive("letter title"),
+        $.letter_keyword,
         "=",
         $.expression,
         /\n/,
@@ -407,7 +414,7 @@ module.exports = grammar({
     print_division: ($) =>
       prec.right(
         seq(
-          caseInsensitive("print title"),
+          $.print_keyword,
           "=",
           $.expression,
           repeat($.printkeywords),
@@ -419,7 +426,7 @@ module.exports = grammar({
       ),
 
     total_division: ($) =>
-      seq(caseInsensitive("total"), /\n/, repeat($.statement), $.end_block),
+      seq($.total_keyword, /\n/, repeat($.statement), $.end_block),
 
     printkeywords: ($) =>
       choice(

@@ -569,6 +569,10 @@
       "required": true,
       "types": [
         {
+          "type": "define_keyword",
+          "named": true
+        },
+        {
           "type": "define_statement",
           "named": true
         },
@@ -1498,6 +1502,10 @@
         },
         {
           "type": "expression",
+          "named": true
+        },
+        {
+          "type": "letter_keyword",
           "named": true
         }
       ]
@@ -2442,6 +2450,10 @@
           "named": true
         },
         {
+          "type": "print_keyword",
+          "named": true
+        },
+        {
           "type": "printkeywords",
           "named": true
         },
@@ -2451,6 +2463,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "print_keyword",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "printkeywords",
@@ -2674,11 +2691,20 @@
           "named": true
         },
         {
+          "type": "select_keyword",
+          "named": true
+        },
+        {
           "type": "statement",
           "named": true
         }
       ]
     }
+  },
+  {
+    "type": "select_keyword",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "set",
@@ -2736,6 +2762,10 @@
           "named": true
         },
         {
+          "type": "setup_keyword",
+          "named": true
+        },
+        {
           "type": "statement",
           "named": true
         }
@@ -2770,11 +2800,20 @@
           "named": true
         },
         {
+          "type": "sort_keyword",
+          "named": true
+        },
+        {
           "type": "statement",
           "named": true
         }
       ]
     }
+  },
+  {
+    "type": "sort_keyword",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "source_code",
@@ -2902,6 +2941,10 @@
         {
           "type": "record_type",
           "named": true
+        },
+        {
+          "type": "target_keyword",
+          "named": true
         }
       ]
     }
@@ -2936,9 +2979,18 @@
         {
           "type": "statement",
           "named": true
+        },
+        {
+          "type": "total_keyword",
+          "named": true
         }
       ]
     }
+  },
+  {
+    "type": "total_keyword",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "totalfn",
@@ -3431,7 +3483,15 @@
     "named": true
   },
   {
+    "type": "define_keyword",
+    "named": true
+  },
+  {
     "type": "dialogpromptpassword",
+    "named": true
+  },
+  {
+    "type": "letter_keyword",
     "named": true
   },
   {
@@ -3467,7 +3527,15 @@
     "named": true
   },
   {
+    "type": "setup_keyword",
+    "named": true
+  },
+  {
     "type": "string_literal",
+    "named": true
+  },
+  {
+    "type": "target_keyword",
     "named": true
   },
   {

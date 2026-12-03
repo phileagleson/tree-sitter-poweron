@@ -159,6 +159,38 @@
         }
       ]
     },
+    "target_keyword": {
+      "type": "PATTERN",
+      "value": "[tT][aA][rR][gG][eE][tT]"
+    },
+    "define_keyword": {
+      "type": "PATTERN",
+      "value": "[dD][eE][fF][iI][nN][eE]"
+    },
+    "setup_keyword": {
+      "type": "PATTERN",
+      "value": "[sS][eE][tT][uU][pP]"
+    },
+    "select_keyword": {
+      "type": "PATTERN",
+      "value": "[sS][eE][lL][eE][cC][tT]"
+    },
+    "sort_keyword": {
+      "type": "PATTERN",
+      "value": "[sS][oO][rR][tT]"
+    },
+    "letter_keyword": {
+      "type": "PATTERN",
+      "value": "[lL][eE][tT][tT][eE][rR][  ][tT][iI][tT][lL][eE]"
+    },
+    "print_keyword": {
+      "type": "PATTERN",
+      "value": "[pP][rR][iI][nN][tT][  ][tT][iI][tT][lL][eE]"
+    },
+    "total_keyword": {
+      "type": "PATTERN",
+      "value": "[tT][oO][tT][aA][lL]"
+    },
     "source_code": {
       "type": "CHOICE",
       "members": [
@@ -1298,8 +1330,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[tT][aA][rR][gG][eE][tT]"
+            "type": "SYMBOL",
+            "name": "target_keyword"
           },
           {
             "type": "STRING",
@@ -1340,8 +1372,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[dD][eE][fF][iI][nN][eE]"
+          "type": "SYMBOL",
+          "name": "define_keyword"
         },
         {
           "type": "REPEAT",
@@ -1385,8 +1417,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[sS][eE][tT][uU][pP]"
+          "type": "SYMBOL",
+          "name": "setup_keyword"
         },
         {
           "type": "REPEAT",
@@ -1405,8 +1437,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[sS][eE][lL][eE][cC][tT]"
+          "type": "SYMBOL",
+          "name": "select_keyword"
         },
         {
           "type": "REPEAT",
@@ -1425,8 +1457,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[sS][oO][rR][tT]"
+          "type": "SYMBOL",
+          "name": "sort_keyword"
         },
         {
           "type": "REPEAT",
@@ -1445,8 +1477,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[lL][eE][tT][tT][eE][rR][  ][tT][iI][tT][lL][eE]"
+          "type": "SYMBOL",
+          "name": "letter_keyword"
         },
         {
           "type": "STRING",
@@ -1480,8 +1512,8 @@
         "type": "SEQ",
         "members": [
           {
-            "type": "PATTERN",
-            "value": "[pP][rR][iI][nN][tT][  ][tT][iI][tT][lL][eE]"
+            "type": "SYMBOL",
+            "name": "print_keyword"
           },
           {
             "type": "STRING",
@@ -1541,8 +1573,8 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "PATTERN",
-          "value": "[tT][oO][tT][aA][lL]"
+          "type": "SYMBOL",
+          "name": "total_keyword"
         },
         {
           "type": "PATTERN",
