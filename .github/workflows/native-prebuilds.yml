@@ -1,0 +1,50 @@
+name: Native Prebuilds
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    name: Windows x64
+    runs-on: windows-2022
+
+    steps:
+      - name: Checkout grammar
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          architecture: x64
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      - name: Build native prebuild
+        run: npx --no-install prebuildify --napi --strip
+
+      - name: Verify native binary
+        shell: pwsh
+        run: |
+          Get-ChildItem prebuilds -Recurse
+
+          if (!(Test-Path "prebuilds/win32-x64")) {
+            throw "Windows x64 prebuild was not generated"
+          }
+
+          node -e "require('./bindings/node'); console.log('Native binding loaded successfully')"
+
+      - name: Test grammar
+        run: npm test
+
+      - name: Upload Windows prebuild
+        uses: actions/upload-artifact@v4
+        with:
+          name: tree-sitter-poweron-win32-x64-${{ github.sha }}
+          path: prebuilds/win32-x64/
+          if-no-files-found: error
+          retention-days: 90
