@@ -7257,31 +7257,7 @@
     ],
     [
       "source_file",
-      "define_statement"
-    ],
-    [
-      "source_file",
       "statement"
-    ],
-    [
-      "define_statement",
-      "statement"
-    ],
-    [
-      "statement",
-      "procedure_definition"
-    ],
-    [
-      "variable_declaration",
-      "_lhs_expression"
-    ],
-    [
-      "variable_declaration",
-      "assignment_expression"
-    ],
-    [
-      "variable_declaration",
-      "expression"
     ],
     [
       "variable_declaration",
