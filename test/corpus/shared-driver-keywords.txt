@@ -1,0 +1,174 @@
+==================
+AUDIO driver header
+==================
+
+AUDIO
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))
+
+==================
+CARDCREATIONWIZARD driver header
+==================
+
+CARDCREATIONWIZARD
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))
+
+==================
+CHECKDISBURSEDWIZARD driver header
+==================
+
+CHECKDISBURSEDWIZARD
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))
+
+==================
+COLLECTION driver header
+==================
+
+COLLECTION
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))
+
+==================
+EXCPITEM driver header
+==================
+
+EXCPITEM
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))

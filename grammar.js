@@ -89,6 +89,17 @@ module.exports = grammar({
     print_keyword: ($) => caseInsensitive("print title"),
     _certificate_keyword: ($) => token(caseInsensitive("certificate")),
     _atmdialog_keyword: ($) => token(caseInsensitive("atmdialog")),
+    _audio_keyword: ($) => token(caseInsensitive("audio")),
+
+    _cardcreationwizard_keyword: ($) =>
+      token(caseInsensitive("cardcreationwizard")),
+
+    _checkdisbursedwizard_keyword: ($) =>
+      token(caseInsensitive("checkdisbursedwizard")),
+
+    _collection_keyword: ($) => token(caseInsensitive("collection")),
+
+    _excpitem_keyword: ($) => token(caseInsensitive("excpitem")),
     total_keyword: ($) => caseInsensitive("total"),
     source_code: ($) =>
       choice(
@@ -501,6 +512,11 @@ module.exports = grammar({
     record_type: ($) =>
       choice(
         $._atmdialog_keyword,
+        $._audio_keyword,
+        $._cardcreationwizard_keyword,
+        $._checkdisbursedwizard_keyword,
+        $._collection_keyword,
+        $._excpitem_keyword,
         token(
           choice(
             caseInsensitive("access"),
@@ -512,10 +528,6 @@ module.exports = grammar({
             caseInsensitive("activity"),
             caseInsensitive("agreement transaction"),
             caseInsensitive("agreement"),
-            caseInsensitive("audio"),
-            caseInsensitive("cardcreationwizard"),
-            caseInsensitive("checkdisbursedwizard"),
-            caseInsensitive("collection"),
             caseInsensitive("batchachorig"),
             caseInsensitive("bill"),
             caseInsensitive("card access"),
@@ -552,7 +564,6 @@ module.exports = grammar({
             caseInsensitive("escrowanalysis"),
             caseInsensitive("excpaddenda"),
             caseInsensitive("excpaddinfo"),
-            caseInsensitive("excpitem"),
             caseInsensitive("externalaccount"),
             caseInsensitive("externalloan name"),
             caseInsensitive("externalloan note"),
@@ -851,15 +862,15 @@ module.exports = grammar({
         caseInsensitive("acs"),
         caseInsensitive("application"),
         $._atmdialog_keyword,
-        caseInsensitive("audio"),
-        caseInsensitive("cardcreationwizard"),
+        $._audio_keyword,
+        $._cardcreationwizard_keyword,
         $._certificate_keyword,
-        caseInsensitive("checkdisbursedwizard"),
-        caseInsensitive("collection"),
+        $._checkdisbursedwizard_keyword,
+        $._collection_keyword,
         caseInsensitive("customforms"),
         caseInsensitive("customformswindows"),
         caseInsensitive("demand"),
-        caseInsensitive("excpitem"),
+        $._excpitem_keyword,
         caseInsensitive("homebanking"),
         caseInsensitive("mcw"),
         caseInsensitive("mcwinteractive"),
