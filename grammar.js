@@ -29,6 +29,7 @@ module.exports = grammar({
     [$.keyword, $.data_type, $.moneyfn],
     [$.keyword, $.data_type, $.numberfn],
     [$.keyword, $.data_type, $.ratefn],
+    [$.special_keywords, $.identifier],
     [
       $.any_with_expression,
       $.any_expression,
@@ -85,6 +86,7 @@ module.exports = grammar({
     sort_keyword: ($) => caseInsensitive("sort"),
     letter_keyword: ($) => caseInsensitive("letter title"),
     print_keyword: ($) => caseInsensitive("print title"),
+    _certificate_keyword: ($) => token(caseInsensitive("certificate")),
     total_keyword: ($) => caseInsensitive("total"),
     source_code: ($) =>
       choice(
@@ -494,7 +496,6 @@ module.exports = grammar({
           caseInsensitive("atmdialog"),
           caseInsensitive("audio"),
           caseInsensitive("cardcreationwizard"),
-          caseInsensitive("certificate"),
           caseInsensitive("checkdisbursedwizard"),
           caseInsensitive("collection"),
           caseInsensitive("batchachorig"),
@@ -684,13 +685,17 @@ module.exports = grammar({
       return token(seq(alpha, repeat(alphanumeric)));
     },
 
-    identifier: ($) => choice($._identifier, $.array_identifier),
+    identifier: ($) =>
+      choice($._identifier, $._certificate_keyword, $.array_identifier),
 
     array_identifier: ($) =>
       prec.dynamic(
         1,
         seq(
-          field("name", alias($._identifier, $.identifier)),
+          field(
+            "name",
+            alias(choice($._identifier, $._certificate_keyword), $.identifier),
+          ),
           field("index", $.subIndex),
         ),
       ),
@@ -828,7 +833,7 @@ module.exports = grammar({
         caseInsensitive("atmdialog"),
         caseInsensitive("audio"),
         caseInsensitive("cardcreationwizard"),
-        caseInsensitive("certificate"),
+        $._certificate_keyword,
         caseInsensitive("checkdisbursedwizard"),
         caseInsensitive("collection"),
         caseInsensitive("customforms"),

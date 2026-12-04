@@ -1,0 +1,83 @@
+==================
+CERTIFICATE standalone declaration
+==================
+CERTIFICATE = CHARACTER
+---
+(source_file
+  (variable_declaration (identifier) (data_type)))
+
+==================
+CERTIFICATE driver header
+==================
+CERTIFICATE
+TARGET=ACCOUNT
+---
+(source_file
+  (special_keywords)
+  (target_division (target_keyword) (record_type)))
+
+==================
+CERTIFICATE variable reads and writes
+==================
+PROCEDURE TESTCERT
+ CERTIFICATE="TEST"
+ X=CERTIFICATE
+END
+---
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression (identifier) (string_literal))
+    (assignment_expression (identifier) (identifier))
+    (end_block)))
+
+==================
+CERTIFICATE within DEFINE division
+==================
+TARGET=ACCOUNT
+DEFINE
+ CERTIFICATE=CHARACTER
+END
+---
+(source_file
+  (target_division (target_keyword) (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (data_type))
+    (end_block)))
+
+==================
+CERTIFICATE array declaration
+==================
+CERTIFICATE=CHARACTER(20) ARRAY(10)
+---
+(source_file
+  (variable_declaration
+    (identifier)
+    (data_type (number))
+    (array_type (number))))
+
+==================
+CERTIFICATE array reads and writes
+==================
+PROCEDURE TESTCERT
+ CERTIFICATE(1)="TEST"
+ X=CERTIFICATE(1)
+END
+---
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex (number))))
+      (string_literal))
+    (assignment_expression
+      (identifier)
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex (number)))))
+    (end_block)))

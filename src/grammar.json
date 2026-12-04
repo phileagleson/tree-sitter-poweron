@@ -198,6 +198,13 @@
       "type": "PATTERN",
       "value": "[pP][rR][iI][nN][tT][  ][tT][iI][tT][lL][eE]"
     },
+    "_certificate_keyword": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "[cC][eE][rR][tT][iI][fF][iI][cC][aA][tT][eE]"
+      }
+    },
     "total_keyword": {
       "type": "PATTERN",
       "value": "[tT][oO][tT][aA][lL]"
@@ -1882,10 +1889,6 @@
           },
           {
             "type": "PATTERN",
-            "value": "[cC][eE][rR][tT][iI][fF][iI][cC][aA][tT][eE]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[cC][hH][eE][cC][kK][dD][iI][sS][bB][uU][rR][sS][eE][dD][wW][iI][zZ][aA][rR][dD]"
           },
           {
@@ -2627,13 +2630,17 @@
         },
         {
           "type": "SYMBOL",
+          "name": "_certificate_keyword"
+        },
+        {
+          "type": "SYMBOL",
           "name": "array_identifier"
         }
       ]
     },
     "array_identifier": {
       "type": "PREC_DYNAMIC",
-      "value": 10,
+      "value": 1,
       "content": {
         "type": "SEQ",
         "members": [
@@ -2643,8 +2650,17 @@
             "content": {
               "type": "ALIAS",
               "content": {
-                "type": "SYMBOL",
-                "name": "_identifier"
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "SYMBOL",
+                    "name": "_identifier"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_certificate_keyword"
+                  }
+                ]
               },
               "named": true,
               "value": "identifier"
@@ -3535,8 +3551,8 @@
           "value": "[cC][aA][rR][dD][cC][rR][eE][aA][tT][iI][oO][nN][wW][iI][zZ][aA][rR][dD]"
         },
         {
-          "type": "PATTERN",
-          "value": "[cC][eE][rR][tT][iI][fF][iI][cC][aA][tT][eE]"
+          "type": "SYMBOL",
+          "name": "_certificate_keyword"
         },
         {
           "type": "PATTERN",
@@ -7287,6 +7303,10 @@
       "keyword",
       "data_type",
       "ratefn"
+    ],
+    [
+      "special_keywords",
+      "identifier"
     ],
     [
       "any_with_expression",
