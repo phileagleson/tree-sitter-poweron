@@ -1,0 +1,67 @@
+trigger: none
+pr: none
+
+pool:
+  vmImage: windows-2022
+
+steps:
+  - checkout: self
+    clean: true
+
+  - task: NodeTool@0
+    displayName: Setup Node.js 24
+    inputs:
+      versionSpec: '24.x'
+
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+      node -e "if (process.platform !== 'win32' || process.arch !== 'x64') process.exit(1)"
+      if ($LASTEXITCODE -ne 0) { throw 'Expected Windows x64 Node.js' }
+      npm ci --ignore-scripts
+      if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed' }
+    displayName: Install dependencies
+
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+      npx --no-install prebuildify --napi --strip
+      if ($LASTEXITCODE -ne 0) { throw 'Native prebuild failed' }
+    displayName: Build native prebuild
+
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+      Get-ChildItem prebuilds -Recurse
+      $binaries = @(Get-ChildItem prebuilds/win32-x64 -Filter '*.node' -File)
+      if ($binaries.Count -ne 1) { throw 'Expected exactly one Windows x64 native binary' }
+      $env:POWERON_BINARY = $binaries[0].FullName
+      node -e "const assert = require('node:assert/strict'); const Parser = require('tree-sitter'); const binary = require(process.env.POWERON_BINARY); const loaded = require('./bindings/node'); assert.equal(loaded, binary); const parser = new Parser(); parser.setLanguage(loaded); assert.equal(parser.parse('POTVALUE=NUMBER').rootNode.hasError, false); console.log('Native prebuild verified')"
+      if ($LASTEXITCODE -ne 0) { throw 'Native binding verification failed' }
+      npm test
+      if ($LASTEXITCODE -ne 0) { throw 'Grammar tests failed' }
+    displayName: Verify native binary and test grammar
+
+  - pwsh: |
+      $ErrorActionPreference = 'Stop'
+      $destination = Join-Path $env:BUILD_ARTIFACTSTAGINGDIRECTORY 'win32-x64'
+      New-Item -ItemType Directory -Force -Path $destination | Out-Null
+      Copy-Item prebuilds/win32-x64/* -Destination $destination -Recurse
+      $binary = Get-ChildItem $destination -Filter '*.node' -File
+      $package = Get-Content package.json -Raw | ConvertFrom-Json
+      $metadata = [ordered]@{
+        package = $package.name
+        version = $package.version
+        commit = $env:BUILD_SOURCEVERSION
+        platform = 'win32'
+        arch = 'x64'
+        nodeVersion = (node --version)
+        binary = $binary.Name
+        sha256 = (Get-FileHash $binary.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+      }
+      $metadata | ConvertTo-Json | Set-Content (Join-Path $destination 'build-info.json') -Encoding utf8
+    displayName: Stage Windows prebuild and build information
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish Windows x64 prebuild
+    inputs:
+      targetPath: '$(Build.ArtifactStagingDirectory)/win32-x64'
+      artifact: 'tree-sitter-poweron-win32-x64-$(Build.SourceVersion)'
+      publishLocation: pipeline
