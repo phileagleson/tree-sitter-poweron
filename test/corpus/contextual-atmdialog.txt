@@ -1,0 +1,39 @@
+==================
+ATMDIALOG driver header and database record contexts
+==================
+ATMDIALOG
+TARGET=ATMDIALOG
+
+DEFINE
+ MESSAGEFORMAT=ATMDIALOG:MESSAGEFORMAT
+ REJECT=NUMBER
+END
+
+SETUP
+ REJECT=0
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (database_field
+        (record_type)
+        (field_name)))
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))
