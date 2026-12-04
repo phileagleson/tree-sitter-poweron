@@ -1,0 +1,95 @@
+==================
+Definition with leading include and mixed declarations
+==================
+#include "COMMON.DEF"
+FALSE=0
+COUNTER=NUMBER
+LABEL=CHARACTER(20)
+---
+(source_file
+  (include_statement (string_literal))
+  (variable_declaration (identifier) (number))
+  (variable_declaration (identifier) (data_type))
+  (variable_declaration (identifier) (data_type (number))))
+
+==================
+Executable with leading include and conditional
+==================
+#include "COMMON.SET"
+COUNTER=0
+IF COUNTER=0 THEN
+ DO
+  COUNTER=1
+ END
+COUNTER=2
+---
+(source_file
+  (include_statement (string_literal))
+  (assignment_expression (identifier) (number))
+  (if_statement
+    (binary_expression (identifier) (number))
+    (then)
+    (start_block)
+    (assignment_expression (identifier) (number))
+    (end_block))
+  (assignment_expression (identifier) (number)))
+
+==================
+Procedure with embedded maintenance include
+==================
+PROCEDURE TESTFRAGMENT
+ COUNTER=0
+ #include "UPDATE.FMP"
+ COUNTER=1
+END
+---
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression (identifier) (number))
+    (include_statement (string_literal))
+    (assignment_expression (identifier) (number))
+    (end_block)))
+
+==================
+Ambiguous literal assignments prefer declarations
+==================
+COUNTER=0
+COUNTER=1
+---
+(source_file
+  (variable_declaration (identifier) (number))
+  (variable_declaration (identifier) (number)))
+
+==================
+Structured driver with define and setup divisions
+==================
+TARGET=ACCOUNT
+DEFINE
+ COUNTER=NUMBER
+ FALSE=0
+END
+SETUP
+ COUNTER=0
+ #include "COMMON.SET"
+END
+PROCEDURE TESTFRAGMENT
+ COUNTER=1
+END
+---
+(source_file
+  (target_division (target_keyword) (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (data_type))
+    (variable_declaration (identifier) (number))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression (identifier) (number))
+    (include_statement (string_literal))
+    (end_block))
+  (procedure_definition
+    (identifier)
+    (assignment_expression (identifier) (number))
+    (end_block)))
