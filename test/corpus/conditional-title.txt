@@ -1,0 +1,40 @@
+==================
+Conditional report title with chained ELSE IF
+==================
+TARGET=ACCOUNT
+
+DEFINE
+ OPTION=NUMBER
+END
+
+PRINT TITLE=IF OPTION=0 THEN
+              "Option Zero"
+            ELSE IF OPTION=1 THEN
+              "Option One"
+            ELSE
+              "Other Option"
+
+ PRINT "TEST"
+END
+---
+(source_file
+  (target_division (target_keyword) (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (data_type))
+    (end_block))
+  (print_division
+    (print_keyword)
+    (conditional_title_expression
+      condition: (binary_expression left: (identifier) right: (number))
+      (then)
+      consequence: (string_literal)
+      (else)
+      alternative: (conditional_title_expression
+        condition: (binary_expression left: (identifier) right: (number))
+        (then)
+        consequence: (string_literal)
+        (else)
+        alternative: (string_literal)))
+    (poweron_function (print (string_literal)))
+    (end_block)))

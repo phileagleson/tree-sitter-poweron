@@ -134,6 +134,21 @@ module.exports = grammar({
 
     with_keyword: ($) => caseInsensitive("with"),
 
+    conditional_title_expression: ($) =>
+      prec.right(
+        seq(
+          caseInsensitive("if"),
+          field("condition", $.expression),
+          $.then,
+          field("consequence", $.expression),
+          $.else,
+          field(
+            "alternative",
+            choice($.conditional_title_expression, $.expression),
+          ),
+        ),
+      ),
+
     keyword: ($) =>
       prec(
         -1,
@@ -428,7 +443,7 @@ module.exports = grammar({
         seq(
           $.print_keyword,
           "=",
-          $.expression,
+          choice($.conditional_title_expression, $.expression),
           repeat($.printkeywords),
           /\n/,
           optional(choice($.header_block, $.header)),
