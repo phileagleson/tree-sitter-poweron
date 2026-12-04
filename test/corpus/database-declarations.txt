@@ -1,0 +1,33 @@
+==================
+Database field initializer within DEFINE division
+==================
+TARGET=ATMDIALOG
+
+DEFINE
+ TRUE=1
+ MESSAGEFORMAT=ATMDIALOG:MESSAGEFORMAT
+ REJECT=NUMBER
+END
+
+SETUP
+ REJECT=0
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (number))
+    (variable_declaration
+      (identifier)
+      (database_field (record_type) (field_name)))
+    (variable_declaration (identifier) (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression (identifier) (number))
+    (end_block)))

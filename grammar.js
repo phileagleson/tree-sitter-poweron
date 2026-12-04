@@ -818,6 +818,7 @@ module.exports = grammar({
             $.money,
             $.rate,
             $.at_keywords,
+            $.database_field,
           ),
         ),
       ),
