@@ -1,0 +1,31 @@
+==================
+Structured driver with unsupported declaration expression
+==================
+
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+ Y=1+2
+ Z=CHARACTER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (target_division (target_keyword) (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (data_type))
+    (variable_declaration (identifier) (number))
+    (ERROR)
+    (variable_declaration (identifier) (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression (identifier) (number))
+    (end_block)))
