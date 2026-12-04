@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 import argparse, csv, pathlib, re, subprocess, time, collections, hashlib, os, tempfile, atexit, shutil
-p=argparse.ArgumentParser(); p.add_argument('baseline'); p.add_argument('candidate'); p.add_argument('sources'); p.add_argument('--cli',required=True); p.add_argument('--output',default='phase9-comparison.csv'); p.add_argument('--fixture',default='test/fixtures/RD.LOANAPP.FMP'); a=p.parse_args()
+p=argparse.ArgumentParser(); p.add_argument('baseline'); p.add_argument('candidate'); p.add_argument('sources'); p.add_argument('--cli',required=True); p.add_argument('--output',default='phase9-comparison.csv'); p.add_argument('--fixture',help='External FMP preflight fixture; defaults to POWERON_FIXTURE_DIR/RD.LOANAPP.FMP'); a=p.parse_args()
 cli=str(pathlib.Path(a.cli).resolve()); roots=[pathlib.Path(x).resolve() for x in (a.baseline,a.candidate)]; source=pathlib.Path(a.sources).resolve()
 files=sorted(f for f in source.rglob('*') if f.is_file() and not any(x.startswith('.') for x in f.relative_to(source).parts))
 cache=tempfile.mkdtemp(prefix='poweron-compare-')
@@ -15,7 +15,12 @@ def parse(root,f):
  raw=r.stdout; summary='\n'.join(x for x in raw.splitlines() if x.startswith(str(f))); tree='\n'.join(x for x in raw.splitlines() if not x.startswith(str(f)))
  errors=len(re.findall(r'\((?:ERROR|MISSING)(?=\s|\))',tree)); errors=max(errors,len(re.findall(r'\((?:ERROR|MISSING)(?=\s|\))',summary))); valid=tree.lstrip().startswith('(') and r.returncode in (0,1) and (r.returncode==0 or errors>0)
  return dict(valid=valid,errors=errors,exit=r.returncode,hash=hashlib.sha256(tree.encode()).hexdigest(),declarations=len(re.findall(r'\(variable_declaration\b',tree)),assignments=len(re.findall(r'\(assignment_expression\b',tree)),seconds=round(elapsed,4))
-fixture=pathlib.Path(a.fixture).resolve()
+fixture_arg=a.fixture
+if not fixture_arg:
+ fixture_dir=os.environ.get('POWERON_FIXTURE_DIR')
+ if not fixture_dir: p.error('Provide --fixture or set POWERON_FIXTURE_DIR')
+ fixture_arg=pathlib.Path(fixture_dir)/'RD.LOANAPP.FMP'
+fixture=pathlib.Path(fixture_arg).expanduser().resolve()
 if not fixture.is_file(): p.error(f'Missing preflight fixture: {fixture}')
 old,new=(parse(root,fixture) for root in roots)
 print(f"Preflight: baseline errors={old['errors']}, candidate errors={new['errors']}",flush=True)

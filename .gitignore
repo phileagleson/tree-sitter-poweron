@@ -6,3 +6,6 @@ poweron/
 .ccls-cache
 .editorconfig
 
+# Private source and derived fixtures
+/test/fixtures/
+[Rr][Dd].*
