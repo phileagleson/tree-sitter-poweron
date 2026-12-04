@@ -8,10 +8,11 @@ steps:
   - checkout: self
     clean: true
 
-  - task: NodeTool@0
+  - task: UseNode@1
     displayName: Setup Node.js 24
     inputs:
-      versionSpec: '24.x'
+      version: '24.x'
+      checkLatest: false
 
   - pwsh: |
       $ErrorActionPreference = 'Stop'
@@ -23,7 +24,7 @@ steps:
 
   - pwsh: |
       $ErrorActionPreference = 'Stop'
-      npx --no-install prebuildify --napi --strip
+      npx --no-install prebuildify --napi --strip --target 24.0.0
       if ($LASTEXITCODE -ne 0) { throw 'Native prebuild failed' }
     displayName: Build native prebuild
 
