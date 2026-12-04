@@ -469,6 +469,60 @@
     "fields": {}
   },
   {
+    "type": "conditional_title_expression",
+    "named": true,
+    "fields": {
+      "alternative": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "conditional_title_expression",
+            "named": true
+          },
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "condition": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      },
+      "consequence": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "expression",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "else",
+          "named": true
+        },
+        {
+          "type": "then",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "copyapp",
     "named": true,
     "fields": {}
@@ -2442,6 +2496,10 @@
       "required": true,
       "types": [
         {
+          "type": "conditional_title_expression",
+          "named": true
+        },
+        {
           "type": "end_block",
           "named": true
         },
@@ -2626,6 +2684,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "record_type",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "recordsize",
@@ -3157,6 +3220,10 @@
           "named": true
         },
         {
+          "type": "database_field",
+          "named": true
+        },
+        {
           "type": "date",
           "named": true
         },
@@ -3550,10 +3617,6 @@
   },
   {
     "type": "rate",
-    "named": true
-  },
-  {
-    "type": "record_type",
     "named": true
   },
   {
