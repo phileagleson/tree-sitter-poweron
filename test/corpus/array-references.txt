@@ -1,0 +1,49 @@
+==================
+Array references and conversion functions
+==================
+
+PROCEDURE TESTARRAYS
+ X=1
+ BUFFER(X)="ABC"
+ RESULT=BUFFER(X)
+ MATRIX(1,2)=100
+ RESULT=MATRIX(X,2)
+ RESULT=BUFFER(X+1)
+ RESULT=NUMBER("123")
+ IF BUFFER(X)="ABC" THEN
+  RESULT=MATRIX(1,2)
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression (identifier) (number))
+    (assignment_expression
+      (identifier (array_identifier (identifier) (subIndex (identifier))))
+      (string_literal))
+    (assignment_expression
+      (identifier)
+      (identifier (array_identifier (identifier) (subIndex (identifier)))))
+    (assignment_expression
+      (identifier (array_identifier (identifier) (subIndex (number) (number))))
+      (number))
+    (assignment_expression
+      (identifier)
+      (identifier (array_identifier (identifier) (subIndex (identifier) (number)))))
+    (assignment_expression
+      (identifier)
+      (identifier (array_identifier (identifier) (subIndex (binary_expression (identifier) (number))))))
+    (assignment_expression
+      (identifier)
+      (poweron_function (numberfn) (argument_list (string_literal))))
+    (if_statement
+      (binary_expression
+        (identifier (array_identifier (identifier) (subIndex (identifier))))
+        (string_literal))
+      (then)
+      (assignment_expression
+        (identifier)
+        (identifier (array_identifier (identifier) (subIndex (number) (number))))))
+    (end_block)))

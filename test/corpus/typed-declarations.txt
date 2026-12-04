@@ -1,0 +1,19 @@
+==================
+Mixed constants and explicit data types
+==================
+CLACCTVERSION="2.0.10"
+SHOWDEBUG=0
+PRIMESHARETYPELIST=CHARACTER
+POSTCLOSINGDIVIDENDS=NUMBER
+TMPTOACCT=CHARACTER(10)
+NOCLOSEWARNING=NUMBER ARRAY(999)
+SUC=CHARACTER ARRAY(100,4)
+---
+(source_file
+  (variable_declaration (identifier) (string_literal))
+  (variable_declaration (identifier) (number))
+  (variable_declaration (identifier) (data_type))
+  (variable_declaration (identifier) (data_type))
+  (variable_declaration (identifier) (data_type (number)))
+  (variable_declaration (identifier) (data_type) (array_type (number)))
+  (variable_declaration (identifier) (data_type) (array_type (number) (number))))

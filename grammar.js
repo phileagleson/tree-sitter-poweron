@@ -688,7 +688,7 @@ module.exports = grammar({
 
     array_identifier: ($) =>
       prec.dynamic(
-        10,
+        1,
         seq(
           field("name", alias($._identifier, $.identifier)),
           field("index", $.subIndex),
