@@ -879,6 +879,9 @@ module.exports = grammar({
         caseInsensitive("symconnect"),
         caseInsensitive("validation"),
         caseInsensitive("windows"),
+        token(
+          seq(caseInsensitive("windows"), /[ \t]+/, caseInsensitive("print")),
+        ),
         caseInsensitive("windowsprint"),
       ),
 

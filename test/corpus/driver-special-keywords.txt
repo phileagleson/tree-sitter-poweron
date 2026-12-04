@@ -1,0 +1,55 @@
+==================
+WINDOWS PRINT driver header
+==================
+WINDOWS PRINT
+TARGET=ACCOUNT
+
+DEFINE
+ X=NUMBER
+END
+
+SETUP
+ X=1
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division (target_keyword) (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression (identifier) (number))
+    (end_block)))
+
+==================
+HOMEBANKING driver header
+==================
+HOMEBANKING
+TARGET=ACCOUNT
+
+DEFINE
+ ANSWER=CHARACTER
+END
+
+SETUP
+ ANSWER=@HBANSWERTEXT
+END
+
+---
+
+(source_file
+  (special_keywords)
+  (target_division (target_keyword) (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration (identifier) (data_type))
+    (end_block))
+  (setup_division
+    (setup_keyword)
+    (assignment_expression (identifier) (keyword (at_keywords)))
+    (end_block)))
