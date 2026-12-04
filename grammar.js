@@ -13,7 +13,8 @@ module.exports = grammar({
   ],
 
   conflicts: ($) => [
-    //    [$.define_statement, $.expression],
+    [$.define_statement, $.expression],
+    [$.source_file, $.define_statement, $.expression],
     [$._poweron_functions, $.unique_functions],
     [$.data_type, $.datefn],
     [$.data_type, $.floatfn],
@@ -22,6 +23,18 @@ module.exports = grammar({
     [$.data_type, $.ratefn],
     [$.identifier, $.array_identifier],
     [$.source_file, $.define_statement],
+    [$.source_file, $.statement],
+    [$.define_statement, $.statement],
+    [$.statement, $.procedure_definition],
+    [$.variable_declaration, $._lhs_expression],
+    [$.variable_declaration, $.assignment_expression],
+    [$.variable_declaration, $.expression],
+    [$.variable_declaration, $.primary_expression],
+    [$.keyword, $.data_type, $.datefn],
+    [$.keyword, $.data_type, $.floatfn],
+    [$.keyword, $.data_type, $.moneyfn],
+    [$.keyword, $.data_type, $.numberfn],
+    [$.keyword, $.data_type, $.ratefn],
     [
       $.any_with_expression,
       $.any_expression,
@@ -53,7 +66,8 @@ module.exports = grammar({
   rules: {
     source_file: ($) =>
       choice(
-        repeat1($.define_statement),
+        prec.dynamic(1, repeat1($.define_statement)),
+        repeat1($.statement),
         seq(
           repeat($.special_keywords),
           optional($.target_division),
@@ -775,10 +789,10 @@ module.exports = grammar({
       ),
 
     variable_declaration: ($) =>
-      prec(
-        10,
+      prec.dynamic(
+        1,
         seq(
-          $.identifier,
+          $._lhs_expression,
           "=",
           choice(
             seq($.data_type, optional($.array_type)),

@@ -1,0 +1,22 @@
+==================
+Standalone constants
+==================
+FALSE=0
+TRUE=1
+MAXCOUNT=100
+---
+(source_file
+  (variable_declaration (identifier) (number))
+  (variable_declaration (identifier) (number))
+  (variable_declaration (identifier) (number)))
+==================
+Standalone typed declarations
+==================
+COUNTER=NUMBER
+TEMPCHAR=CHARACTER(40)
+VALUES=NUMBER ARRAY(100)
+---
+(source_file
+  (variable_declaration (identifier) (data_type))
+  (variable_declaration (identifier) (data_type (number)))
+  (variable_declaration (identifier) (data_type) (array_type (number))))

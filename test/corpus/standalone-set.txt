@@ -1,0 +1,17 @@
+==================
+Assignments surrounding a loop
+==================
+COUNTER=0
+FOR X=1 TO 10
+ DO
+  COUNTER=COUNTER+1
+ END
+COUNTER=0
+---
+(source_file
+  (assignment_expression (identifier) (number))
+  (for_statement
+    (for_loop (identifier) (number) (to) (number) (start_block)
+      (assignment_expression (identifier) (binary_expression (identifier) (number)))
+      (end_block)))
+  (assignment_expression (identifier) (number)))

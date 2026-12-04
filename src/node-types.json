@@ -2849,10 +2849,6 @@
           "named": true
         },
         {
-          "type": "procedure_definition",
-          "named": true
-        },
-        {
           "type": "select_division",
           "named": true
         },
@@ -2866,6 +2862,10 @@
         },
         {
           "type": "special_keywords",
+          "named": true
+        },
+        {
+          "type": "statement",
           "named": true
         },
         {

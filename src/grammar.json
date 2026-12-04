@@ -5,10 +5,21 @@
       "type": "CHOICE",
       "members": [
         {
+          "type": "PREC_DYNAMIC",
+          "value": 1,
+          "content": {
+            "type": "REPEAT1",
+            "content": {
+              "type": "SYMBOL",
+              "name": "define_statement"
+            }
+          }
+        },
+        {
           "type": "REPEAT1",
           "content": {
             "type": "SYMBOL",
-            "name": "define_statement"
+            "name": "statement"
           }
         },
         {
@@ -3312,14 +3323,14 @@
       }
     },
     "variable_declaration": {
-      "type": "PREC",
-      "value": 10,
+      "type": "PREC_DYNAMIC",
+      "value": 1,
       "content": {
         "type": "SEQ",
         "members": [
           {
             "type": "SYMBOL",
-            "name": "identifier"
+            "name": "_lhs_expression"
           },
           {
             "type": "STRING",
@@ -7208,6 +7219,15 @@
   ],
   "conflicts": [
     [
+      "define_statement",
+      "expression"
+    ],
+    [
+      "source_file",
+      "define_statement",
+      "expression"
+    ],
+    [
       "_poweron_functions",
       "unique_functions"
     ],
@@ -7238,6 +7258,59 @@
     [
       "source_file",
       "define_statement"
+    ],
+    [
+      "source_file",
+      "statement"
+    ],
+    [
+      "define_statement",
+      "statement"
+    ],
+    [
+      "statement",
+      "procedure_definition"
+    ],
+    [
+      "variable_declaration",
+      "_lhs_expression"
+    ],
+    [
+      "variable_declaration",
+      "assignment_expression"
+    ],
+    [
+      "variable_declaration",
+      "expression"
+    ],
+    [
+      "variable_declaration",
+      "primary_expression"
+    ],
+    [
+      "keyword",
+      "data_type",
+      "datefn"
+    ],
+    [
+      "keyword",
+      "data_type",
+      "floatfn"
+    ],
+    [
+      "keyword",
+      "data_type",
+      "moneyfn"
+    ],
+    [
+      "keyword",
+      "data_type",
+      "numberfn"
+    ],
+    [
+      "keyword",
+      "data_type",
+      "ratefn"
     ],
     [
       "any_with_expression",

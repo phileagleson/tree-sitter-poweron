@@ -1,0 +1,9 @@
+==================
+Standalone file maintenance field updates
+==================
+SET CREATEDBYUSER TO USERVALUE
+SET CREATEDATBRANCH TO 1
+---
+(source_file
+  (setexp (set) (field_name) (to) (identifier))
+  (setexp (set) (field_name) (to) (number)))

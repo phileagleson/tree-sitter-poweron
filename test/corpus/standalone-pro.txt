@@ -1,0 +1,11 @@
+==================
+Standalone procedure
+==================
+PROCEDURE INITIALIZE
+ COUNTER=0
+END
+---
+(source_file
+  (procedure_definition (identifier)
+    (assignment_expression (identifier) (number))
+    (end_block)))
