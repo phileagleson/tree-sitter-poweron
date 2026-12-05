@@ -58,6 +58,17 @@ steps:
         sha256 = (Get-FileHash $binary.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
       }
       $metadata | ConvertTo-Json | Set-Content (Join-Path $destination 'build-info.json') -Encoding utf8
+      $packageMetadata = [ordered]@{
+        package = $metadata.package
+        version = $metadata.version
+        grammarCommit = $metadata.commit
+        platform = $metadata.platform
+        arch = $metadata.arch
+        buildType = 'napi'
+        filename = $metadata.binary
+        sha256 = $metadata.sha256
+      }
+      $packageMetadata | ConvertTo-Json | Set-Content (Join-Path $destination 'metadata.json') -Encoding utf8
     displayName: Stage Windows prebuild and build information
 
   - task: PublishPipelineArtifact@1
