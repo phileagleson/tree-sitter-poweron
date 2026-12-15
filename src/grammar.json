@@ -1283,18 +1283,6 @@
           },
           {
             "type": "PATTERN",
-            "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[sS][yY][sS][uU][sS][eE][rR][nN][aA][mM][eE]"
           },
           {
@@ -4270,18 +4258,6 @@
           },
           {
             "type": "SYMBOL",
-            "name": "sysactualdate"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "sysactualtime"
-          },
-          {
-            "type": "SYMBOL",
-            "name": "systemdate"
-          },
-          {
-            "type": "SYMBOL",
             "name": "sysusername"
           },
           {
@@ -4948,16 +4924,37 @@
       "value": "[sS][eE][gG][mM][eE][nN][tT]"
     },
     "sysactualdate": {
-      "type": "PATTERN",
-      "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
+        }
+      }
     },
     "sysactualtime": {
-      "type": "PATTERN",
-      "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
+        }
+      }
     },
     "systemdate": {
-      "type": "PATTERN",
-      "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "PATTERN",
+          "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
+        }
+      }
     },
     "sysusername": {
       "type": "PATTERN",
@@ -5120,6 +5117,10 @@
           {
             "type": "SYMBOL",
             "name": "sysactualdate"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "sysactualtime"
           },
           {
             "type": "SYMBOL",
