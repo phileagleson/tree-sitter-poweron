@@ -5,11 +5,9 @@
 (procedure_definition
   (identifier)
   .
-  (statement) @_start
-  (statement)* @_end
+  (statement)+ @function.inner
   .
-  (end_block)
-  (#make-range! "function.inner" @_start @_end))
+  (end_block))
 
 ; IF statements
 
@@ -20,11 +18,9 @@
 (if_statement
   (start_block)
   .
-  (statement) @_start
-  (statement)* @_end
+  (statement)+ @conditional.inner
   .
-  (end_block)
-  (#make-range! "conditional.inner" @_start @_end))
+  (end_block))
 
 (if_statement
   (then)
@@ -49,36 +45,30 @@
   (_
     (start_block)
     .
-    (statement) @_start
-    (statement)* @_end
+    (statement)+ @loop.inner
     .
-    (end_block)
-    (#make-range! "loop.inner" @_start @_end)))
+    (end_block)))
 
 (while_statement
   (start_block)
   .
-  (statement) @_start
-  (statement)* @_end
+  (statement)+ @loop.inner
   .
-  (end_block)
-  (#make-range! "loop.inner" @_start @_end))
+  (end_block))
 
 ; DO / END blocks
 
 (_
-  (start_block) @_start
-  (end_block) @_end
-  (#make-range! "block.outer" @_start @_end))
+  (start_block) @block.outer
+  (statement)* @block.outer
+  (end_block) @block.outer)
 
 (_
   (start_block)
   .
-  (statement) @_start
-  (statement)* @_end
+  (statement)+ @block.inner
   .
-  (end_block)
-  (#make-range! "block.inner" @_start @_end))
+  (end_block))
 
 ; Divisions
 

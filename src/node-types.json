@@ -2390,6 +2390,10 @@
           "named": true
         },
         {
+          "type": "sysactualtime",
+          "named": true
+        },
+        {
           "type": "systemdate",
           "named": true
         },
@@ -2979,6 +2983,11 @@
   },
   {
     "type": "sysactualdate",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sysactualtime",
     "named": true,
     "fields": {}
   },
