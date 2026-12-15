@@ -1,0 +1,76 @@
+==================
+Identifier boundaries
+==================
+PROCEDURE TESTIDENTIFIERS
+ LIVEINSTCHECKVALUE=1
+ SYSSYMDIRECTORYVALUE=2
+ SYSCONSOLENUMVALUE=3
+ GETDATACHARVALUE=4
+ GETDATACHARACTERVALUE=5
+ GLHISTORYVALUE=6
+
+ W=1
+ WK=2
+ GL=3
+ XF=4
+
+ ISLIVE=LiveInstCheck
+ SYMNUM=SysSymDirectory
+ CONSOLENUM=SysConsoleNum
+ CHARRESULT=GetDataChar(INFOCODE,1)
+END
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (liveinstcheck)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (syssymdirectory)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysconsolenum)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (getdatachar)
+        (argument_list
+          (identifier)
+          (number))))
+    (end_block)))

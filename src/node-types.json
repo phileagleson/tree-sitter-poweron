@@ -1253,6 +1253,11 @@
     "fields": {}
   },
   {
+    "type": "getdatacharacter",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "getdatadate",
     "named": true,
     "fields": {}
@@ -1521,10 +1526,6 @@
           "named": true
         },
         {
-          "type": "tran_code",
-          "named": true
-        },
-        {
           "type": "with_keyword",
           "named": true
         }
@@ -1568,6 +1569,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "liveinstcheck",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "loanprojectinit",
@@ -2130,6 +2136,10 @@
           "named": true
         },
         {
+          "type": "getdatacharacter",
+          "named": true
+        },
+        {
           "type": "getdatadate",
           "named": true
         },
@@ -2255,6 +2265,10 @@
         },
         {
           "type": "length",
+          "named": true
+        },
+        {
+          "type": "liveinstcheck",
           "named": true
         },
         {
@@ -2391,6 +2405,14 @@
         },
         {
           "type": "sysactualtime",
+          "named": true
+        },
+        {
+          "type": "sysconsolenum",
+          "named": true
+        },
+        {
+          "type": "syssymdirectory",
           "named": true
         },
         {
@@ -2891,11 +2913,6 @@
     "fields": {}
   },
   {
-    "type": "source_code",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "source_file",
     "named": true,
     "fields": {},
@@ -2992,6 +3009,16 @@
   },
   {
     "type": "sysactualtime",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sysconsolenum",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "syssymdirectory",
     "named": true,
     "fields": {}
   },
@@ -3112,11 +3139,6 @@
     }
   },
   {
-    "type": "tran_code",
-    "named": true,
-    "fields": {}
-  },
-  {
     "type": "tranperform",
     "named": true,
     "fields": {},
@@ -3134,10 +3156,6 @@
         },
         {
           "type": "setexp",
-          "named": true
-        },
-        {
-          "type": "source_code",
           "named": true
         },
         {
@@ -3518,10 +3536,6 @@
     "named": false
   },
   {
-    "type": "GL",
-    "named": false
-  },
-  {
     "type": "H",
     "named": false
   },
@@ -3531,10 +3545,6 @@
   },
   {
     "type": "K",
-    "named": false
-  },
-  {
-    "type": "KS",
     "named": false
   },
   {
@@ -3566,15 +3576,7 @@
     "named": false
   },
   {
-    "type": "W",
-    "named": false
-  },
-  {
     "type": "X",
-    "named": false
-  },
-  {
-    "type": "XF",
     "named": false
   },
   {
@@ -3647,6 +3649,10 @@
   },
   {
     "type": "target_keyword",
+    "named": true
+  },
+  {
+    "type": "tran_code",
     "named": true
   },
   {

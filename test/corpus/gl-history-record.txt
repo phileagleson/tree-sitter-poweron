@@ -1,0 +1,53 @@
+==================
+GLHISTORY Record
+==================
+TARGET=GLACCOUNT
+
+SELECT
+ GLACCOUNT:NUMBER=701000001201
+END
+
+PRINT TITLE="GL History"
+ FOR EACH GLHISTORY WITH GLHISTORY:POSTDATE>'02/01/16'
+  DO
+   PRINT GLHISTORY:DEBITCREDITCODE
+   NEWLINE
+  END
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (select_division
+    (select_keyword)
+    (binary_expression
+      (database_field
+        (record_type)
+        (field_name))
+      (number))
+    (end_block))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (for_statement
+      (foreachdoend
+        (record_type)
+        (with_keyword)
+        (binary_expression
+          (database_field
+            (record_type)
+            (field_name))
+          (date))
+        (start_block)
+        (poweron_function
+          (print
+            (database_field
+              (record_type)
+              (field_name))))
+        (poweron_function
+          (newline))
+        (end_block)))
+    (end_block)))

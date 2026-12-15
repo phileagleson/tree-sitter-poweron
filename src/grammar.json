@@ -130,45 +130,28 @@
       ]
     },
     "tran_code": {
-      "type": "CHOICE",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "A"
-        },
-        {
-          "type": "STRING",
-          "value": "C"
-        },
-        {
-          "type": "STRING",
-          "value": "D"
-        },
-        {
-          "type": "STRING",
-          "value": "N"
-        },
-        {
-          "type": "STRING",
-          "value": "P"
-        },
-        {
-          "type": "STRING",
-          "value": "W"
-        },
-        {
-          "type": "STRING",
-          "value": "GL"
-        },
-        {
-          "type": "STRING",
-          "value": "KS"
-        },
-        {
-          "type": "STRING",
-          "value": "XF"
-        }
-      ]
+      "type": "TOKEN",
+      "content": {
+        "type": "CHOICE",
+        "members": [
+          {
+            "type": "PATTERN",
+            "value": "[AaCcDdNnPpWw][AaBbCcDdEeFfGgHhIiKkNnOoPpRrSsVvXx0-9]?"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[gG][lL]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[kK][sS]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[xX][fF]"
+          }
+        ]
+      }
     },
     "target_keyword": {
       "type": "PATTERN",
@@ -475,7 +458,7 @@
           },
           {
             "type": "SYMBOL",
-            "name": "tran_code"
+            "name": "with_keyword"
           },
           {
             "type": "PATTERN",
@@ -484,6 +467,10 @@
           {
             "type": "PATTERN",
             "value": "[aA][cC][cC][oO][uU][nN][tT][cC][hH][aA][nN][gG][eE]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[aA][cC][rR][oO][sS][sS]"
           },
           {
             "type": "PATTERN",
@@ -567,11 +554,11 @@
           },
           {
             "type": "PATTERN",
-            "value": "[cC][lL][eE][aA][rR][wW][aA][rR][nN][iI][nN][gG]"
+            "value": "[cC][lL][eE][aA][rR][sS][eE][rR][vV][iI][cC][eE]"
           },
           {
             "type": "PATTERN",
-            "value": "[cC][lL][eE][aA][rR][sS][eE][rR][vV][iI][cC][eE]"
+            "value": "[cC][lL][eE][aA][rR][wW][aA][rR][nN][iI][nN][gG]"
           },
           {
             "type": "PATTERN",
@@ -683,15 +670,15 @@
           },
           {
             "type": "PATTERN",
+            "value": "[dD][iI][aA][lL][oO][gG][pP][rR][oO][mM][pP][tT][lL][iI][sS][tT][eE][nN][dD]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[dD][iI][aA][lL][oO][gG][pP][rR][oO][mM][pP][tT][lL][iI][sS][tT][oO][pP][tT][iI][oO][nN]"
           },
           {
             "type": "PATTERN",
             "value": "[dD][iI][aA][lL][oO][gG][pP][rR][oO][mM][pP][tT][lL][iI][sS][tT][sS][tT][aA][rR][tT]"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[dD][iI][aA][lL][oO][gG][pP][rR][oO][mM][pP][tT][lL][iI][sS][tT][eE][nN][dD]"
           },
           {
             "type": "PATTERN",
@@ -727,6 +714,10 @@
           },
           {
             "type": "PATTERN",
+            "value": "[dD][iI][aA][lL][oO][gG][tT][eE][xX][tT][lL][iI][sS][tT][eE][nN][dD]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[dD][iI][aA][lL][oO][gG][tT][eE][xX][tT][lL][iI][sS][tT][oO][pP][tT][iI][oO][nN]"
           },
           {
@@ -735,19 +726,15 @@
           },
           {
             "type": "PATTERN",
-            "value": "[dD][iI][aA][lL][oO][gG][tT][eE][xX][tT][lL][iI][sS][tT][eE][nN][dD]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[dD][iI][mM]"
           },
           {
             "type": "PATTERN",
-            "value": "[dD][iI][vV][pP][rR][oO][jJ][eE][cC][tT][iI][nN][iI][tT]"
+            "value": "[dD][iI][vV][pP][rR][oO][jJ][eE][cC][tT][cC][aA][lL][cC]"
           },
           {
             "type": "PATTERN",
-            "value": "[dD][iI][vV][pP][rR][oO][jJ][eE][cC][tT][cC][aA][lL][cC]"
+            "value": "[dD][iI][vV][pP][rR][oO][jJ][eE][cC][tT][iI][nN][iI][tT]"
           },
           {
             "type": "PATTERN",
@@ -955,6 +942,10 @@
           },
           {
             "type": "PATTERN",
+            "value": "[gG][eE][tT][dD][aA][tT][aA][cC][hH][aA][rR][aA][cC][tT][eE][rR]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[gG][eE][tT][dD][aA][tT][aA][dD][aA][tT][eE]"
           },
           {
@@ -1087,7 +1078,15 @@
           },
           {
             "type": "PATTERN",
+            "value": "[lL][eE][fF][tT]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[lL][eE][nN][gG][tT][hH]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[lL][iI][vV][eE][iI][nN][sS][tT][cC][hH][eE][cC][kK]"
           },
           {
             "type": "PATTERN",
@@ -1140,18 +1139,6 @@
           {
             "type": "PATTERN",
             "value": "[nN][eE][wW][lL][iI][nN][eE]"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[rR][iI][gG][hH][tT]"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[lL][eE][fF][tT]"
-          },
-          {
-            "type": "PATTERN",
-            "value": "[wW][rR][aA][pP]"
           },
           {
             "type": "PATTERN",
@@ -1239,6 +1226,10 @@
           },
           {
             "type": "PATTERN",
+            "value": "[rR][iI][gG][hH][tT]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[sS][cC][rR][eE][eE][nN][xX][yY][pP][oO][sS]"
           },
           {
@@ -1283,10 +1274,6 @@
           },
           {
             "type": "PATTERN",
-            "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
           },
           {
@@ -1295,7 +1282,15 @@
           },
           {
             "type": "PATTERN",
-            "value": "[sS][yY][sS][wW][iI][nN][dD][oO][wW][sS][lL][eE][vV][eE][lL]"
+            "value": "[sS][yY][sS][cC][oO][nN][sS][oO][lL][eE][nN][uU][mM]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[sS][yY][sS][sS][yY][mM][dD][iI][rR][eE][cC][tT][oO][rR][yY]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
           },
           {
             "type": "PATTERN",
@@ -1304,6 +1299,10 @@
           {
             "type": "PATTERN",
             "value": "[sS][yY][sS][uU][sS][eE][rR][nN][uU][mM][bB][eE][rR]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[sS][yY][sS][wW][iI][nN][dD][oO][wW][sS][lL][eE][vV][eE][lL]"
           },
           {
             "type": "PATTERN",
@@ -1367,10 +1366,6 @@
           },
           {
             "type": "PATTERN",
-            "value": "[aA][cC][rR][oO][sS][sS]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[wW][iI][nN][dD][dD][eE][cC][oO][nN][nN][eE][cC][tT]"
           },
           {
@@ -1406,8 +1401,8 @@
             "value": "[wW][iI][nN][mM][eE][sS][sS][aA][gG][eE][sS][tT][aA][rR][tT]"
           },
           {
-            "type": "SYMBOL",
-            "name": "with_keyword"
+            "type": "PATTERN",
+            "value": "[wW][rR][aA][pP]"
           },
           {
             "type": "PATTERN",
@@ -2194,6 +2189,10 @@
               {
                 "type": "PATTERN",
                 "value": "[gG][lL][aA][cC][cC][oO][uU][nN][tT]"
+              },
+              {
+                "type": "PATTERN",
+                "value": "[gG][lL][hH][iI][sS][tT][oO][rR][yY]"
               },
               {
                 "type": "PATTERN",
@@ -4074,6 +4073,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "getdatacharacter"
+          },
+          {
+            "type": "SYMBOL",
             "name": "getdatadate"
           },
           {
@@ -4735,6 +4738,10 @@
       "type": "PATTERN",
       "value": "[gG][eE][tT][dD][aA][tT][aA][cC][hH][aA][rR]"
     },
+    "getdatacharacter": {
+      "type": "PATTERN",
+      "value": "[gG][eE][tT][dD][aA][tT][aA][cC][hH][aA][rR][aA][cC][tT][eE][rR]"
+    },
     "getdatadate": {
       "type": "PATTERN",
       "value": "[gG][eE][tT][dD][aA][tT][aA][dD][aA][tT][eE]"
@@ -4838,6 +4845,18 @@
     "length": {
       "type": "PATTERN",
       "value": "[lL][eE][nN][gG][tT][hH]"
+    },
+    "liveinstcheck": {
+      "type": "PATTERN",
+      "value": "[lL][iI][vV][eE][iI][nN][sS][tT][cC][hH][eE][cC][kK]"
+    },
+    "sysconsolenum": {
+      "type": "PATTERN",
+      "value": "[sS][yY][sS][cC][oO][nN][sS][oO][lL][eE][nN][uU][mM]"
+    },
+    "syssymdirectory": {
+      "type": "PATTERN",
+      "value": "[sS][yY][sS][sS][yY][mM][dD][iI][rR][eE][cC][tT][oO][rR][yY]"
     },
     "loanprojectinit": {
       "type": "PATTERN",
@@ -5071,6 +5090,10 @@
           },
           {
             "type": "SYMBOL",
+            "name": "liveinstcheck"
+          },
+          {
+            "type": "SYMBOL",
             "name": "newline"
           },
           {
@@ -5128,6 +5151,14 @@
           {
             "type": "SYMBOL",
             "name": "sysusernumber"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "sysconsolenum"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "syssymdirectory"
           },
           {
             "type": "SYMBOL",
@@ -5241,18 +5272,6 @@
         {
           "type": "SYMBOL",
           "name": "tran_code"
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "SYMBOL",
-              "name": "source_code"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
         },
         {
           "type": "STRING",

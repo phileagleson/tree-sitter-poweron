@@ -1,0 +1,61 @@
+==================
+Updated Built In Functions
+==================
+PROCEDURE TESTNEWFUNCTIONS
+ CHARRESULT=GETDATACHAR(INFOCODE,1)
+ CHARRESULT=GETDATACHARACTER(INFOCODE,1,2)
+ ISLIVE=LIVEINSTCHECK
+ SYMNUM=SYSSYMDIRECTORY
+ CONSOLENUM=SYSCONSOLENUM
+ BRANCHNUM=GETDATANUMBER(GETCONSOLEBRANCH,SYSCONSOLENUM)
+ SYMTEXT=FORMAT("999",SYSSYMDIRECTORY)
+END
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (getdatachar)
+        (argument_list
+          (identifier)
+          (number))))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (getdatacharacter)
+        (argument_list
+          (identifier)
+          (number)
+          (number))))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (liveinstcheck)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (syssymdirectory)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysconsolenum)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (getdatanumber)
+        (argument_list
+          (identifier)
+          (poweron_function
+            (sysconsolenum)))))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (format)
+        (argument_list
+          (string_literal)
+          (poweron_function
+            (syssymdirectory)))))
+    (end_block)))

@@ -1,0 +1,143 @@
+==================
+Tranperform
+==================
+PROCEDURE TESTTRANCODES
+ TRANPERFORM W (0,SEQ1,SEQ2,ACCTCODE,CHECKNUM,ERRORTEXT)
+  DO
+   SET AMOUNT TO TESTAMOUNT
+  END
+
+ TRANPERFORM WK (0,SEQ1,SEQ2,ACCTCODE,CHECKNUM,ERRORTEXT)
+  DO
+   SET AMOUNT TO TESTAMOUNT
+   SET PAYEE:1 TO TESTPAYEE
+  END
+
+ TRANPERFORM GL (0,SEQ1,SEQ2,ACCTCODE,CHECKNUM,ERRORTEXT)
+  DO
+   SET AMOUNT TO TESTAMOUNT
+  END
+
+ TRANPERFORM XF (0,SEQ1,SEQ2,ACCTCODE,CHECKNUM,ERRORTEXT)
+  DO
+   SET AMOUNT TO TESTAMOUNT
+  END
+
+ TRANPERFORM W5 (0,SEQ1,SEQ2,ACCTCODE,CHECKNUM,ERRORTEXT)
+  DO
+   SET AMOUNT TO TESTAMOUNT
+  END
+
+ TRANPERFORM wk (0,SEQ1,SEQ2,ACCTCODE,CHECKNUM,ERRORTEXT)
+  DO
+   SET AMOUNT TO TESTAMOUNT
+  END
+END
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (poweron_function
+      (tranperform
+        (tran_code)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (start_block)
+        (setexp
+          (set)
+          (field_name)
+          (to)
+          (identifier))
+        (end_block)))
+    (poweron_function
+      (tranperform
+        (tran_code)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (start_block)
+        (setexp
+          (set)
+          (field_name)
+          (to)
+          (identifier))
+        (setexp
+          (set)
+          (field_name)
+          (number)
+          (to)
+          (identifier))
+        (end_block)))
+    (poweron_function
+      (tranperform
+        (tran_code)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (start_block)
+        (setexp
+          (set)
+          (field_name)
+          (to)
+          (identifier))
+        (end_block)))
+    (poweron_function
+      (tranperform
+        (tran_code)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (start_block)
+        (setexp
+          (set)
+          (field_name)
+          (to)
+          (identifier))
+        (end_block)))
+    (poweron_function
+      (tranperform
+        (tran_code)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (start_block)
+        (setexp
+          (set)
+          (field_name)
+          (to)
+          (identifier))
+        (end_block)))
+    (poweron_function
+      (tranperform
+        (tran_code)
+        (number)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (identifier)
+        (start_block)
+        (setexp
+          (set)
+          (field_name)
+          (to)
+          (identifier))
+        (end_block)))
+    (end_block)))
