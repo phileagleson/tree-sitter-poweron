@@ -369,6 +369,9 @@ module.exports = grammar({
           caseInsensitive("subroutine"),
           caseInsensitive("suppressnewline"),
           caseInsensitive("symconnect"),
+          caseInsensitive("systemdate"),
+          caseInsensitive("sysactualdate"),
+          caseInsensitive("sysactualtime"),
           caseInsensitive("sysusername"),
           caseInsensitive("sysusernumber"),
           caseInsensitive("terminate"),
@@ -1171,12 +1174,9 @@ module.exports = grammar({
     repeatchr: ($) => caseInsensitive("repeatchr"),
     screenxypos: ($) => caseInsensitive("screenxypos"),
     segment: ($) => caseInsensitive("segment"),
-    sysactualdate: ($) => token(prec(1, caseInsensitive("sysactualdate"))),
-
-    sysactualtime: ($) => token(prec(1, caseInsensitive("sysactualtime"))),
-
-    systemdate: ($) => token(prec(1, caseInsensitive("systemdate"))),
-
+    sysactualdate: ($) => caseInsensitive("sysactualdate"),
+    sysactualtime: ($) => caseInsensitive("sysactualtime"),
+    systemdate: ($) => caseInsensitive("systemdate"),
     sysusername: ($) => caseInsensitive("sysusername"),
     sysusername: ($) => caseInsensitive("sysusername"),
     uppercase: ($) => caseInsensitive("uppercase"),

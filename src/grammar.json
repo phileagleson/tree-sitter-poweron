@@ -1283,6 +1283,18 @@
           },
           {
             "type": "PATTERN",
+            "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
+          },
+          {
+            "type": "PATTERN",
+            "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[sS][yY][sS][uU][sS][eE][rR][nN][aA][mM][eE]"
           },
           {
@@ -4924,37 +4936,16 @@
       "value": "[sS][eE][gG][mM][eE][nN][tT]"
     },
     "sysactualdate": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
-        }
-      }
+      "type": "PATTERN",
+      "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
     },
     "sysactualtime": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
-        }
-      }
+      "type": "PATTERN",
+      "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
     },
     "systemdate": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PREC",
-        "value": 1,
-        "content": {
-          "type": "PATTERN",
-          "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
-        }
-      }
+      "type": "PATTERN",
+      "value": "[sS][yY][sS][tT][eE][mM][dD][aA][tT][eE]"
     },
     "sysusername": {
       "type": "PATTERN",

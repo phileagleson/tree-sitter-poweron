@@ -2982,6 +2982,21 @@
     "fields": {}
   },
   {
+    "type": "sysactualdate",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sysactualtime",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "systemdate",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "sysusername",
     "named": true,
     "fields": {}
@@ -3619,18 +3634,6 @@
   },
   {
     "type": "string_literal",
-    "named": true
-  },
-  {
-    "type": "sysactualdate",
-    "named": true
-  },
-  {
-    "type": "sysactualtime",
-    "named": true
-  },
-  {
-    "type": "systemdate",
     "named": true
   },
   {
