@@ -2406,6 +2406,10 @@
           "named": true
         },
         {
+          "type": "syswindowslevel",
+          "named": true
+        },
+        {
           "type": "terminate",
           "named": true
         },
@@ -3003,6 +3007,11 @@
   },
   {
     "type": "sysusernumber",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "syswindowslevel",
     "named": true,
     "fields": {}
   },
