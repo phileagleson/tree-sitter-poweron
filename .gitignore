@@ -6,6 +6,11 @@ poweron/
 .ccls-cache
 .editorconfig
 
+#Local compiled parser binaries
+*.so
+*.dylib
+*.dll
+
 # Private source and derived fixtures
 /test/fixtures/
 [Rr][Dd].*
