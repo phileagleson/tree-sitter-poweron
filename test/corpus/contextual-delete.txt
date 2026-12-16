@@ -1,0 +1,117 @@
+==================
+DELETE scalar declaration
+==================
+DELETE=NUMBER
+DELETEFLAG=NUMBER
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (data_type))
+  (variable_declaration
+    (identifier)
+    (data_type)))
+
+==================
+DELETE array declaration
+==================
+DELETE=NUMBER ARRAY(100)
+---
+
+(source_file
+  (variable_declaration
+    (identifier)
+    (data_type)
+    (array_type
+      (number))))
+
+==================
+DELETE array reads and writes
+==================
+PROCEDURE TESTDELETE
+ DELETE(I)=TRUE
+ IF DELETE(I)=TRUE THEN
+  DO
+   DELETE(I)=FALSE
+  END
+ RESULT=DELETE(I)
+ RESULT=Delete(I)
+ DELETEFLAG=TRUE
+END
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex
+            (identifier))))
+      (identifier))
+    (if_statement
+      (binary_expression
+        (identifier
+          (array_identifier
+            (identifier)
+            (subIndex
+              (identifier))))
+        (identifier))
+      (then)
+      (start_block)
+      (assignment_expression
+        (identifier
+          (array_identifier
+            (identifier)
+            (subIndex
+              (identifier))))
+        (identifier))
+      (end_block))
+    (assignment_expression
+      (identifier)
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex
+            (identifier)))))
+    (assignment_expression
+      (identifier)
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex
+            (identifier)))))
+    (assignment_expression
+      (identifier)
+      (identifier))
+    (end_block)))
+
+==================
+DELETE file maintenance operation
+==================
+PROCEDURE TESTFMDELETE
+ FMPERFORM DELETE TRACKING LOC TRACKLOC (0,0,ERRORTEXT)
+  DO
+  END
+END
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (poweron_function
+      (fmperform
+        (fmtype)
+        (recordPath
+          (record_type)
+          (loc)
+          (identifier))
+        (fmperformoptions
+          (number)
+          (number)
+          (identifier))
+        (start_block)
+        (end_block)))
+    (end_block)))

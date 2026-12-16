@@ -622,10 +622,6 @@
           },
           {
             "type": "PATTERN",
-            "value": "[dD][eE][lL][eE][tT][eE]"
-          },
-          {
-            "type": "PATTERN",
             "value": "[dD][eE][mM][aA][nN][dD]"
           },
           {
@@ -6010,8 +6006,15 @@
           "value": "[rR][eE][vV][iI][sS][eE]"
         },
         {
-          "type": "PATTERN",
-          "value": "[dD][eE][lL][eE][tT][eE]"
+          "type": "TOKEN",
+          "content": {
+            "type": "PREC",
+            "value": 1,
+            "content": {
+              "type": "PATTERN",
+              "value": "[dD][eE][lL][eE][tT][eE]"
+            }
+          }
         }
       ]
     },

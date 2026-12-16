@@ -216,7 +216,6 @@ module.exports = grammar({
           caseInsensitive("datevalue"),
           caseInsensitive("day"),
           caseInsensitive("dayofweek"),
-          caseInsensitive("delete"),
           caseInsensitive("demand"),
           caseInsensitive("dialogclose"),
           caseInsensitive("dialogdisplay"),
@@ -1446,7 +1445,7 @@ module.exports = grammar({
       choice(
         caseInsensitive("create"),
         caseInsensitive("revise"),
-        caseInsensitive("delete"),
+        token(prec(1, caseInsensitive("delete"))),
       ),
 
     setwarn: ($) =>
