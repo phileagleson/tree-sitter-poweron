@@ -1,0 +1,711 @@
+==================
+DATAFILE single line specification
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE = "FILE.NAME" DATAFILE EBCDIC RECORDSIZE = 80 BLOCKSIZE = 8000
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ebcdic))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+DATAFILE multiline specification
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE = "FILE.NAME"
+ DATAFILE
+ EBCDIC
+ RECORDSIZE = 80
+ BLOCKSIZE = 8000
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ebcdic))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+DATAFILE mixed line specification
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="FILE.NAME" DATAFILE EBCDIC
+ RECORDSIZE=80
+ BLOCKSIZE=8000
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ebcdic))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+DATAFILE ASCII specification
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="FILE.NAME"
+ DATAFILE ASCII
+ RECORDSIZE=100 BLOCKSIZE=10000
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ascii))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+DATAFILE mixed case specification
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="FILE.NAME"
+ DataFile
+ Ebcdic
+ RecordSize=80
+ BlockSize=8000
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ebcdic))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+DATAFILE with optional print specifications
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="FILE.NAME"
+ WIDTH=132
+ FORMLENGTH=60
+ DATAFILE
+ ASCII
+ RECORDSIZE=80
+ BLOCKSIZE=8000
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (width
+        (number)))
+    (printkeywords
+      (formlength
+        (number)))
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ascii))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+DATAFILE with DATASIZE statements
+==================
+
+TARGET=LOAN
+
+PRINT TITLE="FILE.NAME"
+ DATAFILE EBCDIC
+ RECORDSIZE=80
+ BLOCKSIZE=8000
+
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+
+ DATASIZE=10 ACCOUNT:NUMBER
+ DATASIZE=2 LOAN:ID
+ DATASIZE=16 NAME:SHORTNAME
+ DATASIZE=10 LOAN:BALANCE
+ DATASIZE=42 ""
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ebcdic))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (poweron_function
+      (datasize))
+    (number)
+    (database_field
+      (record_type)
+      (field_name))
+    (poweron_function
+      (datasize))
+    (number)
+    (database_field
+      (record_type)
+      (field_name))
+    (poweron_function
+      (datasize))
+    (number)
+    (database_field
+      (record_type)
+      (field_name))
+    (poweron_function
+      (datasize))
+    (number)
+    (database_field
+      (record_type)
+      (field_name))
+    (poweron_function
+      (datasize))
+    (number)
+    (string_literal)
+    (end_block)))
+
+==================
+DATASIZE dynamic field lengths
+==================
+
+TARGET=ACCOUNT
+
+DEFINE
+ FIELDLENGTH=NUMBER
+END
+
+PRINT TITLE="FILE.NAME"
+ DATAFILE ASCII
+ RECORDSIZE=80
+ BLOCKSIZE=8000
+
+ DATASIZE=FIELDLENGTH ACCOUNT:NUMBER
+ DATASIZE=(FIELDLENGTH+2) ACCOUNT:NUMBER
+ DATASIZE=10 FORMAT("9999999999",ACCOUNT:NUMBER)
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (datafile))
+    (printkeywords
+      (ascii))
+    (printkeywords
+      (recordsize
+        (number)))
+    (printkeywords
+      (blocksize
+        (number)))
+    (poweron_function
+      (datasize))
+    (identifier)
+    (database_field
+      (record_type)
+      (field_name))
+    (poweron_function
+      (datasize))
+    (parenthesized_expression
+      (binary_expression
+        (identifier)
+        (number)))
+    (database_field
+      (record_type)
+      (field_name))
+    (poweron_function
+      (datasize))
+    (number)
+    (poweron_function
+      (format)
+      (argument_list
+        (string_literal)
+        (database_field
+          (record_type)
+          (field_name))))
+    (end_block)))
+
+==================
+DATAFILE identifier boundaries
+==================
+
+PROCEDURE TESTIDENTIFIERS
+ DATAFILEVALUE=1
+ EBCDICVALUE=2
+ ASCIIVALUE=3
+ RECORDSIZEVALUE=4
+ BLOCKSIZEVALUE=5
+ DATASIZEVALUE=6
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (end_block)))
+
+==================
+PRINT TITLE standard report
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Standard Report"
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+PRINT TITLE concatenated expression
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Report "+FORMAT("99/99/9999",SYSTEMDATE)
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (binary_expression
+      (string_literal)
+      (poweron_function
+        (format)
+        (argument_list
+          (string_literal)
+          (poweron_function
+            (systemdate)))))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+PRINT TITLE conditional expression
+==================
+
+TARGET=ACCOUNT
+
+DEFINE
+ REPORTTYPE=NUMBER
+END
+
+PRINT TITLE=IF REPORTTYPE=1 THEN "Report One" ELSE "Report Two"
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (define_division
+    (define_keyword)
+    (variable_declaration
+      (identifier)
+      (data_type))
+    (end_block))
+  (print_division
+    (print_keyword)
+    (conditional_title_expression
+      (binary_expression
+        (identifier)
+        (number))
+      (then)
+      (string_literal)
+      (else)
+      (string_literal))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+PRINT TITLE with HEADER
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Standard Report"
+ HEADER="Account Number"
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (header
+      (string_literal))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+PRINT TITLE with HEADERS block
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Standard Report"
+ HEADERS
+  PRINT "Account Number"
+  NEWLINE
+ END
+
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (header_block
+      (poweron_function
+        (print
+          (string_literal)))
+      (poweron_function
+        (newline))
+      (end_block))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+PRINT TITLE multiline print specifications
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Standard Report"
+ WIDTH=132
+ FORMLENGTH=60
+
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (printkeywords
+      (width
+        (number)))
+    (printkeywords
+      (formlength
+        (number)))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+PRINT TITLE procedure call as first statement
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Standard Report"
+ CALL SETHEADERS
+ PRINT ACCOUNT:NUMBER
+ NEWLINE
+END
+
+PROCEDURE SETHEADERS
+ PRINT "Account Number"
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (procedure_call
+      (identifier))
+    (poweron_function
+      (print
+        (database_field
+          (record_type)
+          (field_name))))
+    (poweron_function
+      (newline))
+    (end_block))
+  (procedure_definition
+    (identifier)
+    (poweron_function
+      (print
+        (string_literal)))
+    (poweron_function
+      (newline))
+    (end_block)))

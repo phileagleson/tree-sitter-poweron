@@ -470,7 +470,6 @@ module.exports = grammar({
           "=",
           choice($.conditional_title_expression, $.expression),
           repeat($.printkeywords),
-          /\n/,
           optional(choice($.header_block, $.header)),
           repeat($.statement),
           $.end_block,
