@@ -3,6 +3,7 @@ build/
 pols.log
 target/
 poweron/
+scripts/
 .ccls-cache
 .editorconfig
 
