@@ -1,6 +1,8 @@
 (comment) @comment
 (keyword) @keyword
 (special_keywords) @keyword.directive
+; PRINT division specifications
+(printkeywords) @keyword
 
 ; Division keywords
 [
