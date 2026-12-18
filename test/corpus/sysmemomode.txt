@@ -1,0 +1,184 @@
+==================
+SYSMEMOMODE assignment
+==================
+
+PROCEDURE CHECKMEMOMODE
+ MEMOSTATUS=SYSMEMOMODE
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysmemomode)))
+    (end_block)))
+
+==================
+SYSMEMOMODE conditional expression
+==================
+
+PROCEDURE CHECKMEMOMODE
+ IF SYSMEMOMODE=0 THEN
+  DO
+   CALL PERFORMFM
+  END
+ ELSE
+  PRINT "Cannot post while in Memo Mode"
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (if_statement
+      (binary_expression
+        (poweron_function
+          (sysmemomode))
+        (number))
+      (then)
+      (start_block)
+      (procedure_call
+        (identifier))
+      (end_block)
+      (else)
+      (poweron_function
+        (print
+          (string_literal))))
+    (end_block)))
+
+==================
+SYSMEMOMODE compound conditional expression
+==================
+
+PROCEDURE CHECKMEMOMODE
+ IF SYSMEMOMODE=0 AND FMALLOWED=TRUE THEN
+  DO
+   CALL PERFORMFM
+  END
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (if_statement
+      (binary_expression
+        (binary_expression
+          (poweron_function
+            (sysmemomode))
+          (number))
+        (binary_expression
+          (identifier)
+          (identifier)))
+      (then)
+      (start_block)
+      (procedure_call
+        (identifier))
+      (end_block))
+    (end_block)))
+
+==================
+SYSMEMOMODE print statement
+==================
+
+TARGET=ACCOUNT
+
+PRINT TITLE="Memo Posting Status"
+ PRINT SYSMEMOMODE
+ NEWLINE
+END
+
+---
+
+(source_file
+  (target_division
+    (target_keyword)
+    (record_type))
+  (print_division
+    (print_keyword)
+    (string_literal)
+    (poweron_function
+      (print
+        (poweron_function
+          (sysmemomode))))
+    (poweron_function
+      (newline))
+    (end_block)))
+
+==================
+SYSMEMOMODE mixed case
+==================
+
+PROCEDURE CHECKMEMOMODE
+ MEMOSTATUS=SysMemoMode
+ MEMOSTATUS=sysmemomode
+ MEMOSTATUS=SYSMEMOMODE
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysmemomode)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysmemomode)))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysmemomode)))
+    (end_block)))
+
+==================
+SYSMEMOMODE identifier boundaries
+==================
+
+PROCEDURE TESTIDENTIFIERS
+ SYSMEMOMODEVALUE=1
+ SYSMEMOMODESTATUS=0
+ SYSMEMOMODEFLAG=TRUE
+ SYSMEMOMODEARRAY(I)=1
+ MEMOSTATUS=SYSMEMOMODEVALUE
+ MEMOSTATUS=SYSMEMOMODE
+END
+
+---
+
+(source_file
+  (procedure_definition
+    (identifier)
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (number))
+    (assignment_expression
+      (identifier)
+      (identifier))
+    (assignment_expression
+      (identifier
+        (array_identifier
+          (identifier)
+          (subIndex
+            (identifier))))
+      (number))
+    (assignment_expression
+      (identifier)
+      (identifier))
+    (assignment_expression
+      (identifier)
+      (poweron_function
+        (sysmemomode)))
+    (end_block)))

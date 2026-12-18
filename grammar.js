@@ -78,7 +78,7 @@ module.exports = grammar({
 
     at_keywords: ($) => seq("@", $._identifier),
 
-    tran_code: ($) =>
+    tran_code: () =>
       token(
         choice(
           /[AaCcDdNnPpWw][AaBbCcDdEeFfGgHhIiKkNnOoPpRrSsVvXx0-9]?/,
@@ -88,28 +88,28 @@ module.exports = grammar({
         ),
       ),
 
-    target_keyword: ($) => caseInsensitive("target"),
-    define_keyword: ($) => caseInsensitive("define"),
-    setup_keyword: ($) => caseInsensitive("setup"),
-    select_keyword: ($) => caseInsensitive("select"),
-    sort_keyword: ($) => caseInsensitive("sort"),
-    letter_keyword: ($) => caseInsensitive("letter title"),
-    print_keyword: ($) => caseInsensitive("print title"),
-    _certificate_keyword: ($) => token(caseInsensitive("certificate")),
-    _atmdialog_keyword: ($) => token(caseInsensitive("atmdialog")),
-    _audio_keyword: ($) => token(caseInsensitive("audio")),
+    target_keyword: () => caseInsensitive("target"),
+    define_keyword: () => caseInsensitive("define"),
+    setup_keyword: () => caseInsensitive("setup"),
+    select_keyword: () => caseInsensitive("select"),
+    sort_keyword: () => caseInsensitive("sort"),
+    letter_keyword: () => caseInsensitive("letter title"),
+    print_keyword: () => caseInsensitive("print title"),
+    _certificate_keyword: () => token(caseInsensitive("certificate")),
+    _atmdialog_keyword: () => token(caseInsensitive("atmdialog")),
+    _audio_keyword: () => token(caseInsensitive("audio")),
 
-    _cardcreationwizard_keyword: ($) =>
+    _cardcreationwizard_keyword: () =>
       token(caseInsensitive("cardcreationwizard")),
 
-    _checkdisbursedwizard_keyword: ($) =>
+    _checkdisbursedwizard_keyword: () =>
       token(caseInsensitive("checkdisbursedwizard")),
 
-    _collection_keyword: ($) => token(caseInsensitive("collection")),
+    _collection_keyword: () => token(caseInsensitive("collection")),
 
-    _excpitem_keyword: ($) => token(caseInsensitive("excpitem")),
-    total_keyword: ($) => caseInsensitive("total"),
-    source_code: ($) =>
+    _excpitem_keyword: () => token(caseInsensitive("excpitem")),
+    total_keyword: () => caseInsensitive("total"),
+    source_code: () =>
       choice(
         "A",
         "B",
@@ -140,7 +140,7 @@ module.exports = grammar({
         "9",
       ),
 
-    _print_keywords: ($) =>
+    _print_keywords: () =>
       choice(
         caseInsensitive("reportcategory"),
         caseInsensitive("datafile"),
@@ -153,7 +153,7 @@ module.exports = grammar({
         caseInsensitive("formlength"),
       ),
 
-    with_keyword: ($) => caseInsensitive("with"),
+    with_keyword: () => caseInsensitive("with"),
 
     conditional_title_expression: ($) =>
       prec.right(
@@ -379,6 +379,7 @@ module.exports = grammar({
           caseInsensitive("suppressnewline"),
           caseInsensitive("symconnect"),
           caseInsensitive("sysactualdate"),
+          caseInsensitive("sysmemomode"),
           caseInsensitive("sysactualtime"),
           caseInsensitive("sysconsolenum"),
           caseInsensitive("syssymdirectory"),
@@ -439,8 +440,8 @@ module.exports = grammar({
     define_division: ($) =>
       seq($.define_keyword, repeat($.define_statement), $.end_block),
 
-    start_block: ($) => caseInsensitive("do"),
-    end_block: ($) => caseInsensitive("end"),
+    start_block: () => caseInsensitive("do"),
+    end_block: () => caseInsensitive("end"),
 
     define_statement: ($) =>
       prec.left("define", choice($.include_statement, $.variable_declaration)),
@@ -493,13 +494,13 @@ module.exports = grammar({
         $.ebcdic,
       ),
 
-    ascii: ($) => caseInsensitive("ascii"),
-    ebcdic: ($) => caseInsensitive("ebcdic"),
+    ascii: () => caseInsensitive("ascii"),
+    ebcdic: () => caseInsensitive("ebcdic"),
 
     reportcategory: ($) =>
       seq(caseInsensitive("reportcategory"), /[=]/, $.expression),
 
-    datafile: ($) => caseInsensitive("datafile"),
+    datafile: () => caseInsensitive("datafile"),
 
     across: ($) =>
       seq(caseInsensitive("across"), optional(seq(/[=]/, $.expression))),
@@ -510,7 +511,7 @@ module.exports = grammar({
     blocksize: ($) =>
       seq(caseInsensitive("blocksize"), optional(seq(/[=]/, $.expression))),
 
-    labels: ($) => caseInsensitive("labels"),
+    labels: () => caseInsensitive("labels"),
 
     width: ($) =>
       seq(caseInsensitive("width"), optional(seq(/[=]/, $.expression))),
@@ -518,7 +519,7 @@ module.exports = grammar({
     formlength: ($) =>
       seq(caseInsensitive("formlength"), optional(seq(/[=]/, $.expression))),
 
-    not_keyword: ($) => caseInsensitive("not"),
+    not_keyword: () => caseInsensitive("not"),
 
     record_type: ($) =>
       choice(
@@ -719,7 +720,7 @@ module.exports = grammar({
       '"'
   )), */
 
-    _identifier: ($) => {
+    _identifier: () => {
       const alpha =
         /[^\x00-\x1F\s\p{Zs}0-9:;`"'@=#.),|^&<=>+\-*/\\%?!~()\[\]{}\uFEFF\u2060\u200B]|\\u[0-9a-fA-F]{4}|\\u\{[0-9a-fA-F]+\}/;
       const alphanumeric =
@@ -745,7 +746,7 @@ module.exports = grammar({
     subIndex: ($) =>
       seq("(", $.expression, repeat(seq(",", $.expression)), ")"),
 
-    number: ($) => {
+    number: () => {
       const hex_literal = seq(choice("0x", "0X"), /[\da-fA-F](_?[\da-fA-F])*/);
 
       const decimal_digits = /\d(_?\d)*/;
@@ -805,11 +806,11 @@ module.exports = grammar({
       ))
   }, */
 
-    money: ($) => {
+    money: () => {
       return token(seq(/[+-]?/, "$", /(([0-9]\d{0,2}(,\d{3})*))(\.\d{2})/));
     },
 
-    date: ($) =>
+    date: () =>
       token(
         choice(
           "'--/--/----'",
@@ -819,7 +820,7 @@ module.exports = grammar({
         ),
       ),
 
-    rate: ($) =>
+    rate: () =>
       token(
         seq(
           /(?:\d{3}|\d{2}|\d{1})/,
@@ -1055,158 +1056,158 @@ module.exports = grammar({
         repeat(seq(",", field("param", $.expression))),
       ),
 
-    abs: ($) => caseInsensitive("abs"),
-    anyservice: ($) => caseInsensitive("anyservice"),
-    anywarning: ($) => caseInsensitive("anywarning"),
-    capitalize: ($) => caseInsensitive("capitalize"),
-    characterread: ($) => caseInsensitive("characterread"),
-    charactersearch: ($) => caseInsensitive("charactersearch"),
-    chrvalue: ($) => caseInsensitive("chrvalue"),
-    coderead: ($) => caseInsensitive("coderead"),
-    copyapp: ($) => caseInsensitive("copyapp"),
-    createfinancefromcredrep: ($) =>
-      caseInsensitive("createfinancefromcredrep"),
-    ctrlchr: ($) => caseInsensitive("ctrlchr"),
-    datefn: ($) => caseInsensitive("date"),
-    dateoffset: ($) => caseInsensitive("dateoffset"),
-    dateread: ($) => caseInsensitive("dateread"),
-    datevalue: ($) => caseInsensitive("datevalue"),
-    day: ($) => caseInsensitive("day"),
-    dayofweek: ($) => caseInsensitive("dayofweek"),
-    dialogintrotext: ($) => caseInsensitive("dialogintrotext"),
-    dialogpromptchar: ($) => caseInsensitive("dialogpromptchar"),
-    dialogpromptcode: ($) => caseInsensitive("dialogpromptcode"),
-    dialogpromptcombooption: ($) => caseInsensitive("dialogpromptcombooption"),
-    dialogpromptcombostart: ($) => caseInsensitive("dialogpromptcombostart"),
-    dialogpromptdate: ($) => caseInsensitive("dialogpromptdate"),
-    dialogpromptlistoption: ($) => caseInsensitive("dialogpromptlistoption"),
-    dialogpromptliststart: ($) => caseInsensitive("dialogpromptliststart"),
-    dialogpromptmoney: ($) => caseInsensitive("dialogpromptmoney"),
-    dialogpromptnumber: ($) => caseInsensitive("dialogpromptnumber"),
-    dialogpromptpassword: ($) => caseInsensitive("dialogpromptpassword"),
-    dialogpromptrate: ($) => caseInsensitive("dialogpromptrate"),
-    dialogpromptyesno: ($) => caseInsensitive("dialogpromptyesno"),
-    dialogstart: ($) => caseInsensitive("dialogstart"),
-    dialogstartgroupbox: ($) => caseInsensitive("dialogstartgroupbox"),
-    dialogtextlistoption: ($) => caseInsensitive("dialogtextlistoption"),
-    dialogtextliststart: ($) => caseInsensitive("dialogtextliststart"),
-    dim: ($) => caseInsensitive("dim"),
-    divprojectinit: ($) => caseInsensitive("divprojectinit"),
-    emailline: ($) => caseInsensitive("emailline"),
-    emailsend: ($) => caseInsensitive("emailsend"),
-    emailstart: ($) => caseInsensitive("emailstart"),
-    entercharacter: ($) => caseInsensitive("entercharacter"),
-    entercode: ($) => caseInsensitive("entercode"),
-    enterdate: ($) => caseInsensitive("enterdate"),
-    enterline: ($) => caseInsensitive("enterline"),
-    entermoney: ($) => caseInsensitive("entermoney"),
-    enternumber: ($) => caseInsensitive("enternumber"),
-    enterrate: ($) => caseInsensitive("enterrate"),
-    enteryesno: ($) => caseInsensitive("enteryesno"),
-    execute: ($) => caseInsensitive("execute"),
-    exp: ($) => caseInsensitive("exp"),
-    filearchiveadd: ($) => caseInsensitive("filearchiveadd"),
-    filearchiveextract: ($) => caseInsensitive("filearchiveextract"),
-    fileclose: ($) => caseInsensitive("fileclose"),
-    filecreate: ($) => caseInsensitive("filecreate"),
-    filedecrypt: ($) => caseInsensitive("filedecrypt"),
-    filedelete: ($) => caseInsensitive("filedelete"),
-    fileencrypt: ($) => caseInsensitive("fileencrypt"),
-    filegetpos: ($) => caseInsensitive("filegetpos"),
-    filelistclose: ($) => caseInsensitive("filelistclose"),
-    filelistopen: ($) => caseInsensitive("filelistopen"),
-    filelistread: ($) => caseInsensitive("filelistread"),
-    fileopen: ($) => caseInsensitive("fileopen"),
-    fileread: ($) => caseInsensitive("fileread"),
-    filereadline: ($) => caseInsensitive("filereadline"),
-    filesetpos: ($) => caseInsensitive("filesetpos"),
-    filewrite: ($) => caseInsensitive("filewrite"),
-    filewriteline: ($) => caseInsensitive("filewriteline"),
-    floatfn: ($) => caseInsensitive("float"),
-    floatvalue: ($) => caseInsensitive("floatvalue"),
-    floor: ($) => caseInsensitive("floor"),
-    format: ($) => caseInsensitive("format"),
-    format: ($) => caseInsensitive("format"),
-    ftpclose: ($) => caseInsensitive("ftpclose"),
-    ftpcmd: ($) => caseInsensitive("ftpcmd"),
-    ftpget: ($) => caseInsensitive("ftpget"),
-    ftplogin: ($) => caseInsensitive("ftplogin"),
-    ftpopen: ($) => caseInsensitive("ftpopen"),
-    ftpput: ($) => caseInsensitive("ftpput"),
-    fullyear: ($) => caseInsensitive("fullyear"),
-    getdatachar: ($) => caseInsensitive("getdatachar"),
-    getdatacharacter: ($) => caseInsensitive("getdatacharacter"),
-    getdatadate: ($) => caseInsensitive("getdatadate"),
-    getdatamoney: ($) => caseInsensitive("getdatamoney"),
-    getdatanumber: ($) => caseInsensitive("getdatanumber"),
-    getdatarate: ($) => caseInsensitive("getdatarate"),
-    getfielddatamax: ($) => caseInsensitive("getfielddatamax"),
-    getfielddatatype: ($) => caseInsensitive("getfielddatatype"),
-    getfieldhelpfile: ($) => caseInsensitive("getfieldhelpfile"),
-    getfieldmnemonic: ($) => caseInsensitive("getfieldmnemonic"),
-    getfieldname: ($) => caseInsensitive("getfieldname"),
-    getfieldnumber: ($) => caseInsensitive("getfieldnumber"),
-    hour: ($) => caseInsensitive("hour"),
-    hpboxdraw: ($) => caseInsensitive("hpboxdraw"),
-    hpfont: ($) => caseInsensitive("hpfont"),
-    hplinedraw: ($) => caseInsensitive("hplinedraw"),
-    hplinesperinch: ($) => caseInsensitive("hplinesperinch"),
-    hpreset: ($) => caseInsensitive("hpreset"),
-    hpsetup: ($) => caseInsensitive("hpsetup"),
-    hpunderline: ($) => caseInsensitive("hpunderline"),
-    hpxpos: ($) => caseInsensitive("hpxpos"),
-    hpypos: ($) => caseInsensitive("hpypos"),
-    htmlviewline: ($) => caseInsensitive("htmlviewline"),
-    htmlviewopen: ($) => caseInsensitive("htmlviewopen"),
-    initcreditreport: ($) => caseInsensitive("initcreditreport"),
-    initsubroutine: ($) => caseInsensitive("initsubroutine"),
-    int: ($) => caseInsensitive("int"),
-    length: ($) => caseInsensitive("length"),
-    liveinstcheck: ($) => caseInsensitive("liveinstcheck"),
-    sysconsolenum: ($) => caseInsensitive("sysconsolenum"),
-    syssymdirectory: ($) => caseInsensitive("syssymdirectory"),
-    loanprojectinit: ($) => caseInsensitive("loanprojectinit"),
-    log: ($) => caseInsensitive("log"),
-    lowercase: ($) => caseInsensitive("lowercase"),
-    md5hash: ($) => caseInsensitive("md5hash"),
-    minute: ($) => caseInsensitive("minute"),
-    mod: ($) => caseInsensitive("mod"),
-    moneyfn: ($) => caseInsensitive("money"),
-    moneyread: ($) => caseInsensitive("moneyread"),
-    month: ($) => caseInsensitive("month"),
-    numberfn: ($) => caseInsensitive("number"),
-    numberread: ($) => caseInsensitive("numberread"),
-    outputclose: ($) => caseInsensitive("outputclose"),
-    outputopen: ($) => caseInsensitive("outputopen"),
-    outputswitch: ($) => caseInsensitive("outputswitch"),
-    overdrawavailablecalc: ($) => caseInsensitive("overdrawavailablecalc"),
-    overdrawavailableinit: ($) => caseInsensitive("overdrawavailableinit"),
-    passwordhash: ($) => caseInsensitive("passwordhash"),
-    popupmessage: ($) => caseInsensitive("popupmessage"),
-    pwr: ($) => caseInsensitive("pwr"),
-    queuecreditreport: ($) => caseInsensitive("queuecreditreport"),
-    ratefn: ($) => caseInsensitive("rate"),
-    rateread: ($) => caseInsensitive("rateread"),
-    repeatchr: ($) => caseInsensitive("repeatchr"),
-    screenxypos: ($) => caseInsensitive("screenxypos"),
-    segment: ($) => caseInsensitive("segment"),
-    sysactualdate: ($) => caseInsensitive("sysactualdate"),
-    sysactualtime: ($) => caseInsensitive("sysactualtime"),
-    syswindowslevel: ($) => caseInsensitive("syswindowslevel"),
-    systemdate: ($) => caseInsensitive("systemdate"),
-    sysusername: ($) => caseInsensitive("sysusername"),
-    sysusername: ($) => caseInsensitive("sysusername"),
-    uppercase: ($) => caseInsensitive("uppercase"),
-    value: ($) => caseInsensitive("value"),
-    winddeconnect: ($) => caseInsensitive("winddeconnect"),
-    winddeexecute: ($) => caseInsensitive("winddeexecute"),
-    winddepokedata: ($) => caseInsensitive("winddepokedata"),
-    windowssend: ($) => caseInsensitive("windowssend"),
-    winmessagefield: ($) => caseInsensitive("winmessagefield"),
-    winmessagestart: ($) => caseInsensitive("winmessagestart"),
-    year: ($) => caseInsensitive("year"),
-    yesnoprompt: ($) => caseInsensitive("yesnoprompt"),
-    yesnoread: ($) => caseInsensitive("yesnoread"),
+    abs: () => caseInsensitive("abs"),
+    anyservice: () => caseInsensitive("anyservice"),
+    anywarning: () => caseInsensitive("anywarning"),
+    capitalize: () => caseInsensitive("capitalize"),
+    characterread: () => caseInsensitive("characterread"),
+    charactersearch: () => caseInsensitive("charactersearch"),
+    chrvalue: () => caseInsensitive("chrvalue"),
+    coderead: () => caseInsensitive("coderead"),
+    copyapp: () => caseInsensitive("copyapp"),
+    createfinancefromcredrep: () => caseInsensitive("createfinancefromcredrep"),
+    ctrlchr: () => caseInsensitive("ctrlchr"),
+    datefn: () => caseInsensitive("date"),
+    dateoffset: () => caseInsensitive("dateoffset"),
+    dateread: () => caseInsensitive("dateread"),
+    datevalue: () => caseInsensitive("datevalue"),
+    day: () => caseInsensitive("day"),
+    dayofweek: () => caseInsensitive("dayofweek"),
+    dialogintrotext: () => caseInsensitive("dialogintrotext"),
+    dialogpromptchar: () => caseInsensitive("dialogpromptchar"),
+    dialogpromptcode: () => caseInsensitive("dialogpromptcode"),
+    dialogpromptcombooption: () => caseInsensitive("dialogpromptcombooption"),
+    dialogpromptcombostart: () => caseInsensitive("dialogpromptcombostart"),
+    dialogpromptdate: () => caseInsensitive("dialogpromptdate"),
+    dialogpromptlistoption: () => caseInsensitive("dialogpromptlistoption"),
+    dialogpromptliststart: () => caseInsensitive("dialogpromptliststart"),
+    dialogpromptmoney: () => caseInsensitive("dialogpromptmoney"),
+    dialogpromptnumber: () => caseInsensitive("dialogpromptnumber"),
+    dialogpromptpassword: () => caseInsensitive("dialogpromptpassword"),
+    dialogpromptrate: () => caseInsensitive("dialogpromptrate"),
+    dialogpromptyesno: () => caseInsensitive("dialogpromptyesno"),
+    dialogstart: () => caseInsensitive("dialogstart"),
+    dialogstartgroupbox: () => caseInsensitive("dialogstartgroupbox"),
+    dialogtextlistoption: () => caseInsensitive("dialogtextlistoption"),
+    dialogtextliststart: () => caseInsensitive("dialogtextliststart"),
+    dim: () => caseInsensitive("dim"),
+    divprojectinit: () => caseInsensitive("divprojectinit"),
+    emailline: () => caseInsensitive("emailline"),
+    emailsend: () => caseInsensitive("emailsend"),
+    emailstart: () => caseInsensitive("emailstart"),
+    entercharacter: () => caseInsensitive("entercharacter"),
+    entercode: () => caseInsensitive("entercode"),
+    enterdate: () => caseInsensitive("enterdate"),
+    enterline: () => caseInsensitive("enterline"),
+    entermoney: () => caseInsensitive("entermoney"),
+    enternumber: () => caseInsensitive("enternumber"),
+    enterrate: () => caseInsensitive("enterrate"),
+    enteryesno: () => caseInsensitive("enteryesno"),
+    execute: () => caseInsensitive("execute"),
+    exp: () => caseInsensitive("exp"),
+    filearchiveadd: () => caseInsensitive("filearchiveadd"),
+    filearchiveextract: () => caseInsensitive("filearchiveextract"),
+    fileclose: () => caseInsensitive("fileclose"),
+    filecreate: () => caseInsensitive("filecreate"),
+    filedecrypt: () => caseInsensitive("filedecrypt"),
+    filedelete: () => caseInsensitive("filedelete"),
+    fileencrypt: () => caseInsensitive("fileencrypt"),
+    filegetpos: () => caseInsensitive("filegetpos"),
+    filelistclose: () => caseInsensitive("filelistclose"),
+    filelistopen: () => caseInsensitive("filelistopen"),
+    filelistread: () => caseInsensitive("filelistread"),
+    fileopen: () => caseInsensitive("fileopen"),
+    fileread: () => caseInsensitive("fileread"),
+    filereadline: () => caseInsensitive("filereadline"),
+    filesetpos: () => caseInsensitive("filesetpos"),
+    filewrite: () => caseInsensitive("filewrite"),
+    filewriteline: () => caseInsensitive("filewriteline"),
+    floatfn: () => caseInsensitive("float"),
+    floatvalue: () => caseInsensitive("floatvalue"),
+    floor: () => caseInsensitive("floor"),
+    format: () => caseInsensitive("format"),
+    format: () => caseInsensitive("format"),
+    ftpclose: () => caseInsensitive("ftpclose"),
+    ftpcmd: () => caseInsensitive("ftpcmd"),
+    ftpget: () => caseInsensitive("ftpget"),
+    ftplogin: () => caseInsensitive("ftplogin"),
+    ftpopen: () => caseInsensitive("ftpopen"),
+    ftpput: () => caseInsensitive("ftpput"),
+    fullyear: () => caseInsensitive("fullyear"),
+    getdatachar: () => caseInsensitive("getdatachar"),
+    getdatacharacter: () => caseInsensitive("getdatacharacter"),
+    getdatadate: () => caseInsensitive("getdatadate"),
+    getdatamoney: () => caseInsensitive("getdatamoney"),
+    getdatanumber: () => caseInsensitive("getdatanumber"),
+    getdatarate: () => caseInsensitive("getdatarate"),
+    getfielddatamax: () => caseInsensitive("getfielddatamax"),
+    getfielddatatype: () => caseInsensitive("getfielddatatype"),
+    getfieldhelpfile: () => caseInsensitive("getfieldhelpfile"),
+    getfieldmnemonic: () => caseInsensitive("getfieldmnemonic"),
+    getfieldname: () => caseInsensitive("getfieldname"),
+    getfieldnumber: () => caseInsensitive("getfieldnumber"),
+    hour: () => caseInsensitive("hour"),
+    hpboxdraw: () => caseInsensitive("hpboxdraw"),
+    hpfont: () => caseInsensitive("hpfont"),
+    hplinedraw: () => caseInsensitive("hplinedraw"),
+    hplinesperinch: () => caseInsensitive("hplinesperinch"),
+    hpreset: () => caseInsensitive("hpreset"),
+    hpsetup: () => caseInsensitive("hpsetup"),
+    hpunderline: () => caseInsensitive("hpunderline"),
+    hpxpos: () => caseInsensitive("hpxpos"),
+    hpypos: () => caseInsensitive("hpypos"),
+    htmlviewline: () => caseInsensitive("htmlviewline"),
+    htmlviewopen: () => caseInsensitive("htmlviewopen"),
+    initcreditreport: () => caseInsensitive("initcreditreport"),
+    initsubroutine: () => caseInsensitive("initsubroutine"),
+    int: () => caseInsensitive("int"),
+    length: () => caseInsensitive("length"),
+    liveinstcheck: () => caseInsensitive("liveinstcheck"),
+    sysconsolenum: () => caseInsensitive("sysconsolenum"),
+    syssymdirectory: () => caseInsensitive("syssymdirectory"),
+    loanprojectinit: () => caseInsensitive("loanprojectinit"),
+    log: () => caseInsensitive("log"),
+    lowercase: () => caseInsensitive("lowercase"),
+    md5hash: () => caseInsensitive("md5hash"),
+    minute: () => caseInsensitive("minute"),
+    mod: () => caseInsensitive("mod"),
+    moneyfn: () => caseInsensitive("money"),
+    moneyread: () => caseInsensitive("moneyread"),
+    month: () => caseInsensitive("month"),
+    numberfn: () => caseInsensitive("number"),
+    numberread: () => caseInsensitive("numberread"),
+    outputclose: () => caseInsensitive("outputclose"),
+    outputopen: () => caseInsensitive("outputopen"),
+    outputswitch: () => caseInsensitive("outputswitch"),
+    overdrawavailablecalc: () => caseInsensitive("overdrawavailablecalc"),
+    overdrawavailableinit: () => caseInsensitive("overdrawavailableinit"),
+    passwordhash: () => caseInsensitive("passwordhash"),
+    popupmessage: () => caseInsensitive("popupmessage"),
+    pwr: () => caseInsensitive("pwr"),
+    queuecreditreport: () => caseInsensitive("queuecreditreport"),
+    ratefn: () => caseInsensitive("rate"),
+    rateread: () => caseInsensitive("rateread"),
+    repeatchr: () => caseInsensitive("repeatchr"),
+    screenxypos: () => caseInsensitive("screenxypos"),
+    segment: () => caseInsensitive("segment"),
+    sysactualdate: () => caseInsensitive("sysactualdate"),
+    sysmemomode: () => caseInsensitive("sysmemomode"),
+    sysactualtime: () => caseInsensitive("sysactualtime"),
+    syswindowslevel: () => caseInsensitive("syswindowslevel"),
+    systemdate: () => caseInsensitive("systemdate"),
+    sysusername: () => caseInsensitive("sysusername"),
+    sysusername: () => caseInsensitive("sysusername"),
+    uppercase: () => caseInsensitive("uppercase"),
+    value: () => caseInsensitive("value"),
+    winddeconnect: () => caseInsensitive("winddeconnect"),
+    winddeexecute: () => caseInsensitive("winddeexecute"),
+    winddepokedata: () => caseInsensitive("winddepokedata"),
+    windowssend: () => caseInsensitive("windowssend"),
+    winmessagefield: () => caseInsensitive("winmessagefield"),
+    winmessagestart: () => caseInsensitive("winmessagestart"),
+    year: () => caseInsensitive("year"),
+    yesnoprompt: () => caseInsensitive("yesnoprompt"),
+    yesnoread: () => caseInsensitive("yesnoread"),
 
     unique_functions: ($) =>
       prec.left(
@@ -1240,6 +1241,7 @@ module.exports = grammar({
           $.suppressnewline,
           $.systemdate,
           $.sysactualdate,
+          $.sysmemomode,
           $.sysactualtime,
           $.syswindowslevel,
           $.sysusernumber,
@@ -1298,18 +1300,18 @@ module.exports = grammar({
 
     totalfn: ($) => prec.left(seq(caseInsensitive("total"), "=", $.expression)),
 
-    sysusernumber: ($) => caseInsensitive("sysusernumber"),
-    suppressnewline: ($) => caseInsensitive("suppressnewline"),
-    newline: ($) => caseInsensitive("newline"),
-    right: ($) => caseInsensitive("right"),
-    left: ($) => caseInsensitive("left"),
-    stopblink: ($) => caseInsensitive("stopblink"),
-    outputopen: ($) => caseInsensitive("outputopen"),
-    outputclose: ($) => caseInsensitive("outputclose"),
-    terminate: ($) => prec(1, caseInsensitive("terminate")),
-    htmlviewdisplay: ($) => prec(1, caseInsensitive("htmlviewdisplay")),
+    sysusernumber: () => caseInsensitive("sysusernumber"),
+    suppressnewline: () => caseInsensitive("suppressnewline"),
+    newline: () => caseInsensitive("newline"),
+    right: () => caseInsensitive("right"),
+    left: () => caseInsensitive("left"),
+    stopblink: () => caseInsensitive("stopblink"),
+    outputopen: () => caseInsensitive("outputopen"),
+    outputclose: () => caseInsensitive("outputclose"),
+    terminate: () => prec(1, caseInsensitive("terminate")),
+    htmlviewdisplay: () => prec(1, caseInsensitive("htmlviewdisplay")),
 
-    removequeue: ($) =>
+    removequeue: () =>
       prec.left(
         seq(
           caseInsensitive("remove"),
@@ -1318,7 +1320,7 @@ module.exports = grammar({
         ),
       ),
 
-    pullcreditreport: ($) => caseInsensitive("pullcreditreport"),
+    pullcreditreport: () => caseInsensitive("pullcreditreport"),
 
     print: ($) => prec.left(seq(caseInsensitive("print"), $.expression)),
 
@@ -1422,7 +1424,7 @@ module.exports = grammar({
 
     expression_list: ($) => seq($.expression, repeat(seq(",", $.expression))),
 
-    loc: ($) => caseInsensitive("loc"),
+    loc: () => caseInsensitive("loc"),
 
     recordPath: ($) =>
       repeat1(
@@ -1440,7 +1442,7 @@ module.exports = grammar({
         ),
       ),
 
-    fmtype: ($) =>
+    fmtype: () =>
       choice(
         caseInsensitive("create"),
         caseInsensitive("revise"),
@@ -1454,7 +1456,7 @@ module.exports = grammar({
 
     clearservice: ($) => seq(caseInsensitive("clearservice"), $.expression),
 
-    set: ($) => caseInsensitive("set"),
+    set: () => caseInsensitive("set"),
 
     setexp: ($) => seq($.set, $._field_name, $.to, $.expression),
 
@@ -1470,10 +1472,10 @@ module.exports = grammar({
       ),
 
     // keywords or functions? check eDocs
-    dialogpromptcomboend: ($) => caseInsensitive("dialogpromptcomboend"),
-    dialogclose: ($) => caseInsensitive("dialogclose"),
-    dialogendgroupbox: ($) => caseInsensitive("dialogendgroupbox"),
-    dialogdisplay: ($) => caseInsensitive("dialogdisplay"),
+    dialogpromptcomboend: () => caseInsensitive("dialogpromptcomboend"),
+    dialogclose: () => caseInsensitive("dialogclose"),
+    dialogendgroupbox: () => caseInsensitive("dialogendgroupbox"),
+    dialogdisplay: () => caseInsensitive("dialogdisplay"),
 
     expression: ($) =>
       prec(
@@ -1557,7 +1559,7 @@ module.exports = grammar({
     for_statement: ($) =>
       choice($.for_loop, $.forrecord, $.forrecordwith, $.foreachdoend),
 
-    to: ($) => caseInsensitive("to"),
+    to: () => caseInsensitive("to"),
 
     for_loop: ($) =>
       seq(
@@ -1589,8 +1591,8 @@ module.exports = grammar({
         $._else_if,
       ),
 
-    then: ($) => caseInsensitive("then"),
-    else: ($) => caseInsensitive("else"),
+    then: () => caseInsensitive("then"),
+    else: () => caseInsensitive("else"),
 
     _if_statement_no_block: ($) =>
       seq(caseInsensitive("if"), $.expression, $.then, $.statement),

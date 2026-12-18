@@ -1274,6 +1274,10 @@
           },
           {
             "type": "PATTERN",
+            "value": "[sS][yY][sS][mM][eE][mM][oO][mM][oO][dD][eE]"
+          },
+          {
+            "type": "PATTERN",
             "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
           },
           {
@@ -4954,6 +4958,10 @@
       "type": "PATTERN",
       "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][dD][aA][tT][eE]"
     },
+    "sysmemomode": {
+      "type": "PATTERN",
+      "value": "[sS][yY][sS][mM][eE][mM][oO][mM][oO][dD][eE]"
+    },
     "sysactualtime": {
       "type": "PATTERN",
       "value": "[sS][yY][sS][aA][cC][tT][uU][aA][lL][tT][iI][mM][eE]"
@@ -5131,6 +5139,10 @@
           {
             "type": "SYMBOL",
             "name": "sysactualdate"
+          },
+          {
+            "type": "SYMBOL",
+            "name": "sysmemomode"
           },
           {
             "type": "SYMBOL",

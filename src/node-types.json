@@ -2412,6 +2412,10 @@
           "named": true
         },
         {
+          "type": "sysmemomode",
+          "named": true
+        },
+        {
           "type": "syssymdirectory",
           "named": true
         },
@@ -3014,6 +3018,11 @@
   },
   {
     "type": "sysconsolenum",
+    "named": true,
+    "fields": {}
+  },
+  {
+    "type": "sysmemomode",
     "named": true,
     "fields": {}
   },
